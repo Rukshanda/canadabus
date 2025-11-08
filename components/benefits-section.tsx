@@ -34,9 +34,10 @@ export default function BenefitsSection() {
           {benefits.map(({ img, title }, index) => (
             <div
               key={index}
-              className="flex flex-col items-center text-center"
+              
             >
-              <div className="mb-3 flex items-center justify-center w-12 h-12 rounded-full bg-[#222222] border border-secondary-accent/30 overflow-hidden">
+                <div className="flex flex-col items-center text-center">
+                         <div className="mb-3 flex items-center justify-center w-12 h-12 rounded-full bg-[#222222] border border-secondary-accent/30 overflow-hidden">
                 <Image
                   src={img}
                   alt={title}
@@ -48,6 +49,8 @@ export default function BenefitsSection() {
               <p className="text-sm font-medium uppercase tracking-tight text-gray-300">
                 {title}
               </p>
+                </div>
+             
             </div>
           ))}
         </div>
