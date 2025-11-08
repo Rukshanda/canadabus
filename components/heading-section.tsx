@@ -1,0 +1,40 @@
+interface HeadingSectionProps {
+  text?: string;
+  para?: string;
+  heading?: string;
+  mobileHeading?: string; // Optional mobile/small screen heading
+}
+
+const HeadingSection = ({ text, para, heading, mobileHeading }: HeadingSectionProps) => {
+  return (
+    <div className="font-barlow-condensed">
+      {text && (
+        <p className="text-xs uppercase leading-[19px] tracking-[5px] text-secondary-accent mb-2">
+          {text}
+        </p>
+      )}
+
+      {/* Desktop heading (md+) */}
+      {heading && (
+        <h2 className="hidden md:inline-block text-3xl md:text-[42px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase text-secondary-accent mb-8">
+          {heading}
+        </h2>
+      )}
+
+      {/* Mobile heading (below md) */}
+      {(mobileHeading || heading) && (
+        <h2 className="inline-block md:hidden text-3xl md:text-[42px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase   text-secondary-accent mb-4">
+          {mobileHeading ? mobileHeading : heading}
+        </h2>
+      )}
+
+      {para && (
+        <p className="text-base font-normal font-plus-jakarta-sans text-text-accent">
+          {para}
+        </p>
+      )}
+    </div>
+  );
+};
+
+export default HeadingSection;
