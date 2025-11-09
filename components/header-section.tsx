@@ -11,41 +11,36 @@ const Header: React.FC = () => {
       {/* Header */}
       <header className="bg-[#1e1f20] px-5 py-5 flex justify-center items-center">
         <div className="container px-4 md:px-20">
-            <div className="text-white flex items-center justify-between ">
-                {/* Logo */}
-        <div className="w-20 h-6 bg-white"></div>
+          <div className="text-white flex items-center justify-between ">
+            {/* Logo */}
+            <div className="w-20 h-6 bg-white"></div>
 
-        {/* Nav Links (desktop) */}
-        <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans">
-          <Link href="#" className="hover:text-gray-300 transition">
-            Home
-          </Link>
-          <Link href="#" className="hover:text-gray-300 transition">
-            About
-          </Link>
-          <Link href="#" className="hover:text-gray-300 transition">
-            Fleets
-          </Link>
-          <Link href="#" className="hover:text-gray-300 transition">
-            Contact
-          </Link>
-        </nav>
+            {/* Nav Links (desktop) */}
+            <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans">
+              <Link href="#" className="hover:text-gray-300 transition">
+                Home
+              </Link>
+              <Link href="#" className="hover:text-gray-300 transition">
+                About
+              </Link>
+              <Link href="#" className="hover:text-gray-300 transition">
+                Fleets
+              </Link>
+              <Link href="#" className="hover:text-gray-300 transition">
+                Contact
+              </Link>
+            </nav>
 
-        {/* Right side icons */}
-        <div className="flex items-center space-x-4">
-          <Search size={18} className="cursor-pointer hover:text-gray-300 transition" />
-          {/* Hamburger (mobile) */}
-          <button
-            onClick={() => setIsOpen(true)}
-            className="md:hidden focus:outline-none"
-          >
-            <Menu size={22} />
-          </button>
-        </div>
+            {/* Right side icons */}
+            <div className="flex items-center space-x-4">
+              <Search size={18} className="cursor-pointer hover:text-gray-300 transition" />
+              {/* Hamburger (mobile) */}
+              <button onClick={() => setIsOpen(true)} className="md:hidden focus:outline-none">
+                <Menu size={22} />
+              </button>
             </div>
-   
+          </div>
         </div>
-     
       </header>
 
       {/* Sidebar for mobile */}
