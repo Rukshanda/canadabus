@@ -9,14 +9,14 @@ const HeadingSection = ({ text, para, heading, mobileHeading }: HeadingSectionPr
   return (
     <div className="font-barlow-condensed">
       {text && (
-        <p className="text-xs uppercase leading-[19px] tracking-[5px] text-secondary-accent mb-2">
+        <p className="text-xs uppercase leading-[19px] font-plus-jakarta-sans tracking-[5px] text-secondary-accent mb-2">
           {text}
         </p>
       )}
 
       {/* Desktop heading (md+) */}
       {heading && (
-        <h2 className="hidden md:inline-block text-3xl md:text-[42px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase text-secondary-accent mb-8">
+        <h2 className="hidden md:inline-block text-3xl md:text-[60px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase text-secondary-accent mb-8">
           {heading}
         </h2>
       )}

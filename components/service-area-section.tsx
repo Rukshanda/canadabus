@@ -54,14 +54,14 @@ export default function ServiceAreaSection() {
             <button
               type="button"
               aria-label="previous"
-              className="w-18 h-18 rounded-full bg-primary-accent flex items-center justify-center shadow-sm"
+              className="w-14 h-14 rounded-full bg-primary-accent flex items-center justify-center shadow-sm"
             >
               <ArrowLeft className="text-secondary-accent" size={18} strokeWidth={2} />
             </button>
             <button
               type="button"
               aria-label="next"
-              className="w-18 h-18 rounded-full bg-primary-accent flex items-center justify-center shadow-sm"
+              className="w-14 h-14 rounded-full bg-primary-accent flex items-center justify-center shadow-sm"
             >
               <ArrowRight className="text-secondary-accent" size={18} strokeWidth={2} />
             </button>
@@ -92,7 +92,7 @@ export default function ServiceAreaSection() {
 
               {/* Title + Arrow */}
               <div className="absolute left-4 bottom-4 right-4 pb-4 flex items-center justify-between">
-                <h3 className="text-white text-sm md:text-base font-semibold tracking-wider uppercase font-barlow-condensed leading-[31.2px] tracking-[-0.5px]">
+                <h3 className="text-white text-xl md:text-2xl font-semibold tracking-wider uppercase font-barlow-condensed leading-[31.2px] tracking-[-0.5px]">
                   {s.title}
                 </h3>
                 <ArrowRight

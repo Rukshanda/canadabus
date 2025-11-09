@@ -1,11 +1,11 @@
 import React from "react";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, ChevronDown } from "lucide-react";
 
 const HomeBanner: React.FC = () => {
   return (
     <>
       {/* === HERO SECTION === */}
-      <section className="relative w-full min-h-[100vh] flex items-center justify-center text-white font-barlow-condensed overflow-hidden">
+      <section className="relative w-full md:min-h-[120vh] flex items-center justify-center text-white font-barlow-condensed overflow-hidden">
         {/* 🔹 Flipped Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -19,17 +19,19 @@ const HomeBanner: React.FC = () => {
         <div className="absolute inset-0 bg-black/50"></div>
 
         {/* 🔹 Main Container */}
-        <div className="relative z-10 container mx-auto px-4 md:px-20">
+        <div className="relative z-10 container mx-auto  px-4 md:px-20 py-5 flex flex-col gap-5">
           {/* === Text Section === */}
-          <div className="w-full md:w-1/2 text-center md:text-left">
-            <h1 className="text-white text-5xl md:text-[100px] font-semibold leading-[50px] md:leading-[90.5px] tracking-[-2.5px]">
-              <span className="text-primary-accent"> EDMONTON'S </span>
-              {/* 🔹 Different word for mobile and desktop */}
-              <span className="block md:hidden">PREMIER LUXURY TRANSPORT</span>
-              <span className="hidden md:block">PREMIER LUXURY TRANSPORTATION</span>
-            </h1>
+          <div className="w-full md:w-1/2 text-center md:text-left flex flex-col gap-5 items-center md:items-start">
+            <div className="w-full md:w-1/2">
+              <h1 className="text-white text-[80px] md:text-[120px] font-semibold leading-[80px] md:leading-[100.5px] tracking-[-2.5px]">
+                <span className="text-primary-accent"> EDMONTON'S </span>
+                {/* 🔹 Different word for mobile and desktop */}
+                <span className="block md:hidden">PREMIER LUXURY TRANSPORT</span>
+                <span className="hidden md:block">PREMIER LUXURY TRANSPORTATION</span>
+              </h1>
+            </div>
 
-            <p className="mt-4 text-base md:text-base text-gray-200 leading-[28.8px] tracking-[-0.5px] font-medium">
+            <p className="mt-4 text-base md:text-2xl text-gray-200 leading-[28.8px] tracking-[-0.5px] font-medium">
               WITH OVER 20 YEARS OF EXPERIENCE SERVING ALBERTA AND THE SURROUNDING REGION, WE
               SPECIALIZE IN UNFORGETTABLE TRAVEL FOR WEDDINGS, GRADUATIONS, CORPORATE EVENTS, NIGHTS
               OUT, AND AIRPORT TRANSFERS.
@@ -37,42 +39,70 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* === Booking Bar (Desktop) === */}
+
           <div className="hidden md:flex bg-white backdrop-blur-sm rounded-[4px] mt-8 py-4 px-8 items-center gap-4 shadow-lg">
             {/* Pickup */}
-            <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
-              <MapPin className="w-4 h-4 text-gray-500 mr-4" />
-              <div>
-                <label className="text-xs text-text-accent block">Pickup Location</label>
-                <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                  Barcelona Airport
-                </span>
+            <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <MapPin className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
               </div>
+             
             </div>
 
             {/* Drop-off */}
-            <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
-              <MapPin className="w-4 h-4 text-gray-500 mr-4" />
-              <div>
-                <label className="text-xs text-text-accent block">Drop-off Location</label>
-                <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                  Barcelona Airport
-                </span>
+              <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <MapPin className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
               </div>
+             
             </div>
 
             {/* Duration */}
-            <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
-              <Clock className="w-4 h-4 text-gray-500 mr-4" />
-              <div>
-                <label className="text-xs text-text-accent block">Duration</label>
-                <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                  4 Hours
-                </span>
+               <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-[355px] h-[79px] bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <Clock className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
               </div>
+             
             </div>
 
             {/* Button (Desktop) */}
-            <button className="bg-secondary-accent text-white font-bold rounded-[4px] px-3 py-2 w-[355px] h-[79px]">
+            <button className="bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-[4px] px-3 py-2 w-[355px] h-[79px]">
               BOOK NOW
             </button>
           </div>
@@ -83,40 +113,68 @@ const HomeBanner: React.FC = () => {
       <section className="md:hidden w-full bg-white py-6">
         <div className="container mx-auto px-4 flex flex-col gap-4">
           {/* Pickup */}
-          <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-3 w-full bg-white shadow-sm">
-            <MapPin className="w-5 h-5 text-gray-500 mr-4" />
-            <div>
-              <label className="text-xs text-text-accent block">Pickup Location</label>
-              <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                Barcelona Airport
-              </span>
+            <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-full bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <MapPin className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
+              </div>
+             
             </div>
-          </div>
 
-          {/* Drop-off */}
-          <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-3 w-full bg-white shadow-sm">
-            <MapPin className="w-5 h-5 text-gray-500 mr-4" />
-            <div>
-              <label className="text-xs text-text-accent block">Drop-off Location</label>
-              <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                Barcelona Airport
-              </span>
+            {/* Drop-off */}
+              <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-full bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <MapPin className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
+              </div>
+             
             </div>
-          </div>
 
-          {/* Duration */}
-          <div className="flex items-center border border-border-accent rounded-[4px] px-3 py-3 w-full bg-white shadow-sm">
-            <Clock className="w-5 h-5 text-gray-500 mr-4" />
-            <div>
-              <label className="text-xs text-text-accent block">Duration</label>
-              <span className="text-lg font-semibold text-secondary-accent tracking-tight">
-                4 Hours
-              </span>
+            {/* Duration */}
+               <div className="flex items-center justify-between border border-border-accent rounded-[4px] px-3 py-2 w-full bg-white">
+              <div className="flex items-end gap-2 w-full">
+                <Clock className="w-8 h-8 text-[#777777]" />
+                <div className="flex items-end justify-between w-full">
+          <div>
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <span className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight">
+                    Barcelona Airport
+                  </span>
+                </div>
+                 <ChevronDown className="w-6 h-6 text-[#777777]" />
+                </div>
+      
+              </div>
+             
             </div>
-          </div>
+
 
           {/* Button (Mobile) */}
-          <button className="bg-primary-accent text-secondary-accent font-bold rounded-[4px] px-3 py-3 w-full shadow-md hover:bg-primary-accent/90 transition">
+          <button className="bg-primary-accent text-secondary-accent font-bold rounded-[4px] px-3 py-4 w-full shadow-md hover:bg-primary-accent/90 transition">
             SEARCH
           </button>
         </div>

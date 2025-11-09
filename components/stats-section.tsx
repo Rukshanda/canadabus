@@ -23,12 +23,12 @@ const StatsSection: React.FC = () => {
             className="relative flex items-center justify-center text-center w-full sm:w-auto"
           >
             {/* Background Number */}
-            <span className="absolute text-[180px] font-semibold text-[#EDF0F4] leading-[200px] uppercase font-barlow-condensed tracking-[-15px] ">
+            <span className="absolute text-[180px] font-semibold text-[#EDF0F4] leading-[200px] uppercase font-barlow-condensed tracking-[-5px] ">
               {stat.value}
             </span>
 
             {/* Foreground Label */}
-            <span className="relative text-sm sm:text-base md:text-lg font-semibold font-barlow-condensed text-secondary-accent leading-[28px] tracking-[-0.9px]">
+            <span className="relative text-lg font-semibold font-barlow-condensed text-secondary-accent leading-[28px] tracking-[-0.9px]">
               {stat.label}
             </span>
           </div>

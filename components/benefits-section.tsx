@@ -12,8 +12,11 @@ const benefits = [
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-secondary-accent text-white py-16 px-4 md:px-10 lg:px-20 min-h-[130vh]">
-      <div className="container">
+    <section className="bg-secondary-accent text-white py-16 px-4 md:px-10 lg:px-20 lg:min-h-[130vh] flex justify-center">
+      <div className="container px-4 md:px-20">
+
+
+      <div className="" >
         {/* === Header === */}
         <div className="text-center max-w-5xl mx-auto mb-12">
           <p className="text-base tracking-[3px] text-primary-accent mb-3 font-plus-jakarta-sans uppercase">
@@ -30,7 +33,7 @@ export default function BenefitsSection() {
         </div>
 
         {/* === Benefits Icons (now images) Section === */}
-        <div className="flex w-full flex-wrap gap-8 md:gap-12 justify-center mb-12">
+        <div className="flex w-full flex-wrap gap-5 items-center md:gap-0 justify-center md:justify-between mb-12">
           {benefits.map(({ img, title }, index) => (
             <div
               key={index}
@@ -50,25 +53,29 @@ export default function BenefitsSection() {
                 {title}
               </p>
                 </div>
-             
+          
             </div>
           ))}
         </div>
       </div>
 
       {/* === Image Section === */}
-      <div className="relative max-w-7xl mx-auto mt-10">
-        <div className="absolute inset-0">
+      <div className=" mt-10">
+        <div className="relative">
+                <div className="absolute inset-0">
           <Image
             src="/assets/home/benefit-img.png"
             alt="Luxury Car Interior"
-            width={1100}
+            width={1000}
             height={500}
             className="w-full"
             priority
           />
         </div>
+        </div>
+    
       </div>
+            </div>
     </section>
   );
 }
