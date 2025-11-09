@@ -16,14 +16,14 @@ const HeadingSection = ({ text, para, heading, mobileHeading }: HeadingSectionPr
 
       {/* Desktop heading (md+) */}
       {heading && (
-        <h2 className="hidden md:inline-block text-3xl md:text-[60px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase text-secondary-accent mb-8">
+        <h2 className="hidden md:inline-block text-[60px] font-semibold leading-[50px] tracking-normal md:leading-[63px] md:tracking-[-2.5px] uppercase text-secondary-accent mb-8" suppressHydrationWarning={true}>
           {heading}
         </h2>
       )}
 
       {/* Mobile heading (below md) */}
       {(mobileHeading || heading) && (
-        <h2 className="inline-block md:hidden text-3xl md:text-[42px] font-semibold md:leading-[63px] tracking-[-2.5px] uppercase   text-secondary-accent mb-4">
+        <h2 className="inline-block md:hidden text-[50px] font-semibold leading-[50px] tracking-[-2.5px] uppercase   text-secondary-accent mb-4" suppressHydrationWarning={true}>
           {mobileHeading ? mobileHeading : heading}
         </h2>
       )}

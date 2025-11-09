@@ -19,7 +19,7 @@ const HomeBanner: React.FC = () => {
         <div className="absolute inset-0 bg-black/50"></div>
 
         {/* 🔹 Main Container */}
-        <div className="relative z-10 container mx-auto  px-4 md:px-20 flex flex-col gap-5">
+        <div className="relative z-10 container mx-auto  px-4 md:px-20 py-10 md:py-5 flex flex-col gap-5">
           {/* === Text Section === */}
           <div className="w-full md:w-1/2 text-center md:text-left flex flex-col gap-5 items-center md:items-start">
             <div className="w-full md:w-1/2">
