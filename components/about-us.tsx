@@ -3,18 +3,18 @@ import React from "react";
 
 const AboutUs: React.FC = () => {
   return (
-    <section className="bg-[#f3f6f7] px-6 md:px-12 lg:px-24 py-30 font-sans">
+    <section className="bg-[#f3f6f7] flex justify-center items-center py-15 md:py-30">
       <div className="container px-4 md:px-20">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-15 md:gap-20">
         {/* Left Side - Title & Intro */}
         <div>
-          <h2 className="text-5xl sm:text-[80px] md:text-[130px] font-semibold font-barlow-condensed leading-[130px] tracking-[-2.5px] mb-6">
+          <h2 className="text-7xl md:text-[130px] text-center md:text-left font-semibold font-barlow-condensed leading-[70px] md:leading-[130px] tracking-[-2.5px] mb-6">
             <span className="text-secondary-accent">ABOUT </span>
             <span className="text-[#d6b25e]">A</span>
-            <br />
-            <span className="text-[#d6b25e]">CITY LIMOS</span>
+          
+            <span className="text-[#d6b25e]"> CITY LIMOS</span>
           </h2>
-          <p className="text-xl sm:text-2xl md:text-3xl text-secondary-accent font-semibold font-barlow-condensed leading-[32px]">
+          <p className="text-3xl text-secondary-accent font-semibold font-barlow-condensed leading-[32px]">
             FOUNDED IN 2004, A CITY LIMOS HAS GROWN INTO A TRUSTED NAME FOR
             PREMIUM LIMOUSINE AND PARTY-BUS SERVICES IN THE EDMONTON MARKET.
           </p>
