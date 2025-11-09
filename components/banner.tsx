@@ -13,7 +13,7 @@ const Banner = ({
 }: BannerProps) => {
   return (
     <section
-      className="relative w-full h-[200px] md:h-[280px] lg:h-[320px] flex items-center justify-center text-center bg-cover bg-center bg-no-repeat"
+      className="relative w-full h-[200px] md:h-[280px] lg:h-[420px] flex items-center justify-center text-center bg-cover bg-start bg-no-repeat"
       style={{
         backgroundImage: `url(${backgroundImage})`,
       }}
@@ -23,17 +23,17 @@ const Banner = ({
 
       {/* Content */}
       <div className="relative z-10 text-white px-4 font-barlow-condensed">
-        <h1 className="text-4xl md:text-5xl font-bold font-barlow-condensed tracking-[-0.5px] mb-2">
+        <h1 className="text-[60px] md:text-[80px] font-bold font-barlow-condensed tracking-[-0.5px] mb-2">
           {title}
         </h1>
-        <div className="text-sm md:text-base text-text-accent font-barlow-condensed">
+        <div className="text-sm md:text-base text-white font-barlow-condensed">
           <Link
             href="/"
             className="hover:text-white transition-colors duration-300"
           >
             Home 
           </Link>
-          <span className="mx-2 text-text-accent">//</span>
+          <span className="mx-2 text-white">//</span>
           <span className="text-primary-accent">{currentPage}</span>
         </div>
       </div>
