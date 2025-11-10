@@ -5,7 +5,7 @@ import HeadingSection from "./heading-section";
 const ContactFormSection = () => {
   return (
     <section className="py-16 font-barlow bg-white">
-      <div className="container mx-auto px-4 md:px-20">
+      <div className="container mx-auto px-6 md:px-20">
         <div className="flex flex-col md:flex-row items-start gap-16 lg:gap-32">
           {/* Left Content */}
           <div className="w-full md:w-[40%] text-center md:text-left">

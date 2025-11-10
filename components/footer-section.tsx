@@ -10,7 +10,7 @@ export default function Footer() {
             {/* Logo (dummy white rect, replace with Image if needed) */}
             <div className="w-25 h-10 bg-white mb-3"></div>
             {/* Headline */}
-            <div className="font-bold text-2xl text-center lg:text-left sm:text-3xl font-barlow-condensed leading-[36px] tracking-[-0.5px] w-full">
+            <div className="font-bold text-center lg:text-left text-4xl font-barlow-condensed leading-[36px] tracking-[-0.5px] w-full">
               CARING ABOUT YOUR SAFETY
               WITH PROFESSIONAL DRIVERS
               AND LUXURY FLEETS
@@ -32,25 +32,25 @@ export default function Footer() {
            <div className="flex flex-col lg:flex-row gap-10 lg:gap-15 xl:gap-20 items-start">
         {/* Center-Left Column: Quick Links */}
           <div className="flex-1 min-w-[160px]">
-            <div className="font-medium text-primary-accent mb-2 uppercase font-xl md:font-2xl font-barlow-condensed">Quick Links</div>
-            <ul className="space-y-1">
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Home</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> About</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Fleets</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Contact</a></li>
+            <div className="font-medium text-primary-accent mb-2 uppercase text-2xl font-barlow-condensed pb-1">Quick Links</div>
+            <ul className="space-y-2">
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Home</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> About</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Fleets</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Contact</a></li>
             </ul>
           </div>
 
           {/* Center-Right Column: Services */}
           <div className="flex-1 min-w-[180px]">
-            <div className="font-medium text-primary-accent mb-2 uppercase font-xl md:font-2xl font-barlow-condensed">Services</div>
-            <ul className="space-y-1">
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Weddings</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Corporate Events</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Airport Transfers</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Proms & Graduations</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Nights Out</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-sm"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Special Events</a></li>
+            <div className="font-medium text-primary-accent mb-2 uppercase text-2xl font-barlow-condensed pb-1">Services</div>
+            <ul className="space-y-2">
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Weddings</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Corporate Events</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Airport Transfers</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Proms & Graduations</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Nights Out</a></li>
+              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Special Events</a></li>
             </ul>
           </div>
 

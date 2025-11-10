@@ -38,23 +38,23 @@ const testimonials = [
 
 export default function TestimonialCarousel() {
   return (
-    <section className=" bg-white relative py-12 md:py-12">
-      <div className="container mx-auto px-4 md:px-20">
+    <section className=" bg-white relative py-6 md:py-12">
+      <div className="container mx-auto px-6 md:px-20">
         <Carousel
           opts={{
             align: "center", // Changed to center for better alignment
             loop: true,
           }}
-          className="relative w-full"
+          className="relative w-fulsl"
         >
           {/* === Header & Arrows (for desktop) === */}
-          <div className="relative mb-3 md:mb-14">
+          <div className="relative mb-3 md:mb-14 md:px-2">
             <div className="flex md:justify-between md:items-center">
               <div className="text-center md:text-left flex items-center md:items-start justify-center md:justify-start w-full">
               <HeadingSection text="testimonials" heading="what our clients say" />
 
               </div>
-              <div className="hidden md:flex gap-5 absolute right-12">
+              <div className="hidden md:flex gap-5 absolute right-0">
                 <CarouselPrevious className="static bg-primary-accent hover:bg-[#c3a75d] text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-md" />
                 <CarouselNext className="static bg-primary-accent hover:bg-[#c3a75d] text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-md" />
               </div>
@@ -62,11 +62,11 @@ export default function TestimonialCarousel() {
           </div>
 
           {/* === Carousel Slides === */}
-          <CarouselContent className="ml-0 md:-ml-4">
+          <CarouselContent className="ml-0 md:ml-4">
             {testimonials.map((item, i) => (
               <CarouselItem
                 key={i}
-                className="basis-full flex justify-center sm:basis-1/2 sm:justify-start lg:basis-1/3 px-4"
+                className="basis-full flex justify-center sm:basis-1/2 sm:justify-start lg:basis-[34.3333%] px-6"
               >
                 <Card className="px-8 py-10 w-full max-w-[430px] h-[500px] text-center flex justify-center items-center shadow-[3px_3px_9px_0px_#A4A4BA33] rounded-none border border-[#DDDDDD] hover:shadow-lg transition-shadow duration-300">
                   <Quote className="text-primary-accbg-prismary-accent mx-auto mb-4" size={26} />

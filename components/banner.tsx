@@ -22,7 +22,7 @@ const Banner = ({
       <div className="absolute inset-0 bg-heading"></div>
 
       {/* Content */}
-      <div className="relative z-10 text-white px-4 font-barlow-condensed">
+      <div className="relative z-10 text-white px-6 font-barlow-condensed">
         <h1 className="text-[60px] md:text-[80px] font-bold font-barlow-condensed tracking-[-0.5px] mb-2">
           {title}
         </h1>

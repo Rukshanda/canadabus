@@ -42,7 +42,7 @@ const locations = [
 export default function ServiceAreaSection() {
   return (
     <section className="bg-[#EFF3F4] py-12 md:py-20 mt-5 font-barlow">
-      <div className="container mx-auto px-4 md:px-20">
+      <div className="container mx-auto px-6 md:px-20">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start justify-between gap-6 mb-8 md:mb-10">
           <div className="md:text-left text-center">
@@ -110,7 +110,7 @@ export default function ServiceAreaSection() {
           {locations.map((loc, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[4px] py-4 px-4 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
+              className="bg-white rounded-[4px] py-4 px-6 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
             >
               {loc}
             </div>

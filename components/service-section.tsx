@@ -4,8 +4,8 @@ import HeadingSection from "./heading-section";
 
 const Service: React.FC = () => {
   return (
-    <section className="w-full py-16 font-barlow-condensed">
-      <div className="container mx-auto flex flex-col md:flex-row items-center gap-25 px-4 md:px-20">
+    <section className="w-full py-10 md:py-16 font-barlow-condensed">
+      <div className="container mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-25 px-6 md:px-20">
         {/* === Left Image === */}
         <div className="w-full md:w-1/2">
           <Image
@@ -19,11 +19,14 @@ const Service: React.FC = () => {
 
         {/* === Right Content === */}
         <div className="w-full md:w-[43%] flex flex-col gap-5">
+          <div className="px-5 md:px-0">
           <HeadingSection
             text="What Will You Get"
             heading="    DAY AND NIGHT ROUTES IS AVAILABLE 
             FOR THE BEST TIME FOR YOU"
           />
+
+          </div>
 
           {/* Item 1 */}
           <div className="mb-6">

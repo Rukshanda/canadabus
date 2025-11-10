@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const AboutUsBanner = () => {
   return (
-    <section className="relative w-full md:h-[90vh] flex justify-center items-center font-barlow-condensed">
+    <section className="relative w-full md:h-[90vh] flex justify-center items-center font-barlow-condensed mb-8">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
