@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React, { useState } from "react";
 import { Menu, X, Search } from "lucide-react";
 import Link from "next/link";
@@ -9,14 +10,24 @@ const Header: React.FC = () => {
   return (
     <>
       {/* Header */}
-      <header className="bg-[#1e1f20] px-5 py-5 flex justify-center items-center">
+      <header className="bg-white shadow-sm px-5  py-3 flex justify-center items-center text-secondary-accent">
         <div className="container px-6 md:px-20">
-          <div className="text-white flex items-center justify-between ">
+          <div className=" flex items-center justify-between ">
             {/* Logo */}
-            <div className="w-20 h-6 bg-white"></div>
+            <div className="w-[20%]">
+              <div className="w-[120px] sm:w-[140px] md:w-[158px]">
+                <Image
+                  src="/assets/logo.png"
+                  alt="Logo"
+                  width={158}
+                  height={20}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
 
             {/* Nav Links (desktop) */}
-            <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans">
+            <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans w-[60%] justify-center">
               <Link href="/" className="hover:text-gray-300 transition">
                 Home
               </Link>
@@ -32,7 +43,7 @@ const Header: React.FC = () => {
             </nav>
 
             {/* Right side icons */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-4 w-[20%] justify-end">
               <Search size={18} className="cursor-pointer hover:text-gray-300 transition" />
               {/* Hamburger (mobile) */}
               <button onClick={() => setIsOpen(true)} className="md:hidden focus:outline-none">

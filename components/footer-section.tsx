@@ -1,5 +1,6 @@
 import { Facebook, Twitter, Instagram, Phone, MapPin } from "lucide-react";
 
+import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="bg-[#212223] text-white pt-16">
@@ -8,8 +9,15 @@ export default function Footer() {
           {/* Left Column: Logo & Social */}
           <div className="flex flex-col items-center lg:items-start gap-6 flex-1 w-full lg:min-w-[230px]">
             {/* Logo (dummy white rect, replace with Image if needed) */}
-            <div className="w-25 h-10 bg-white mb-3"></div>
-            {/* Headline */}
+  <div className="w-[120px] sm:w-[140px] md:w-[158px]">
+                <Image
+                  src="/assets/logo.png"
+                  alt="Logo"
+                  width={158}
+                  height={20}
+                  className="w-full h-auto"
+                />
+              </div>            {/* Headline */}
             <div className="font-bold text-center lg:text-left text-4xl font-barlow-condensed leading-[36px] tracking-[-0.5px] w-full">
               CARING ABOUT YOUR SAFETY
               WITH PROFESSIONAL DRIVERS
