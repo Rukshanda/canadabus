@@ -16,7 +16,7 @@ const stats: Stat[] = [
 const StatsSection: React.FC = () => {
   return (
     <section className="w-full py-20 bg-white font-barlow">
-      <div className="container mx-auto flex flex-col sm:flex-row flex-wrap justify-center sm:justify-between items-center gap-44 sm:gap-8 px-6 sm:px-10 md:px-20">
+      <div className="container mx-auto flex flex-col sm:flex-row flex-wrap justify-center sm:justify-between items-center py-5 md:py-0 gap-44 sm:gap-8 px-6 sm:px-10 md:px-20">
         {stats.map((stat, index) => (
           <div
             key={index}

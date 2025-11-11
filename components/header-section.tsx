@@ -10,23 +10,23 @@ const Header: React.FC = () => {
     <>
       {/* Header */}
       <header className="bg-[#1e1f20] px-5 py-5 flex justify-center items-center">
-        <div className="container px-4 md:px-20">
+        <div className="container px-6 md:px-20">
           <div className="text-white flex items-center justify-between ">
             {/* Logo */}
             <div className="w-20 h-6 bg-white"></div>
 
             {/* Nav Links (desktop) */}
             <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans">
-              <Link href="#" className="hover:text-gray-300 transition">
+              <Link href="/" className="hover:text-gray-300 transition">
                 Home
               </Link>
-              <Link href="#" className="hover:text-gray-300 transition">
+              <Link href="/about-us" className="hover:text-gray-300 transition">
                 About
               </Link>
-              <Link href="#" className="hover:text-gray-300 transition">
+              <Link href="/fleets" className="hover:text-gray-300 transition">
                 Fleets
               </Link>
-              <Link href="#" className="hover:text-gray-300 transition">
+              <Link href="/contact-us" className="hover:text-gray-300 transition">
                 Contact
               </Link>
             </nav>
@@ -58,28 +58,28 @@ const Header: React.FC = () => {
 
         <nav className="flex flex-col space-y-6 p-6 text-sm font-light">
           <Link
-            href="#"
+            href="/"
             className="hover:text-gray-300 transition"
             onClick={() => setIsOpen(false)}
           >
             Home
           </Link>
           <Link
-            href="#"
+            href="/about-us"
             className="hover:text-gray-300 transition"
             onClick={() => setIsOpen(false)}
           >
             About
           </Link>
           <Link
-            href="#"
+            href="/fleets"
             className="hover:text-gray-300 transition"
             onClick={() => setIsOpen(false)}
           >
             Fleets
           </Link>
           <Link
-            href="#"
+            href="/contact-us"
             className="hover:text-gray-300 transition"
             onClick={() => setIsOpen(false)}
           >
