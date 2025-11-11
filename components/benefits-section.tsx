@@ -12,7 +12,7 @@ const benefits = [
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-secondary-accent text-white py-16 px-4 md:px-10 lg:px-20 lg:min-h-[130vh] flex justify-center">
+    <section className="bg-secondary-accent text-white py-16 px-4 md:px-10 lg:px-20 lg:min-h-[130vh] flex justify-center mb-50 sm:mb-80 md:mb-60">
       <div className="container px-4 md:px-20">
 
 

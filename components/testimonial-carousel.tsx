@@ -38,7 +38,7 @@ const testimonials = [
 
 export default function TestimonialCarousel() {
   return (
-    <section className="mt-50 sm:mt-80 md:mt-60 bg-white relative py-6 md:py-12">
+    <section className=" bg-white relative py-12 md:py-12">
       <div className="container mx-auto px-4 md:px-20">
         <Carousel
           opts={{
