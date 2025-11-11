@@ -68,7 +68,7 @@ const Service: React.FC = () => {
           </div>
 
           {/* Button */}
-          <button className="bg-primary-accent transition-colors text-secondary-accent font-semibold text-base font-barlow-condensed py-6 px-8 rounded-[4px] w-1/2 md:w-1/3">
+          <button className="bg-primary-accent transition-colors text-secondary-accent font-semibold text-base font-barlow-condensed py-6 px-8 rounded-lg w-1/2 md:w-1/3">
             READ MORE
           </button>
         </div>

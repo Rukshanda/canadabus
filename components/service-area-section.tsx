@@ -110,7 +110,7 @@ export default function ServiceAreaSection() {
           {locations.map((loc, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[4px] py-4 px-6 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
+              className="bg-white rounded-lg py-4 px-6 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
             >
               {loc}
             </div>
