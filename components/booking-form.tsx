@@ -84,54 +84,72 @@ export default function BookingForm() {
   const total = selectedBus.price + gratuity + gst;
 
   // handle form submission
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setLoading(true);
 
-    try {
-      const res = await fetch("http://localhost:3000/api/booking-form", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: fullName,
-          email,
-          phone,
-          trip_date: tripDate,
-          trip_time: tripTime,
-          notes,
-          pickup_location: pickupLocation,
-          dropoff_location: dropoffLocation,
-          duration,
-          bus_title: selectedBus.title,
-          bus_price: selectedBus.price,
-          bus_passengers: parseInt(selectedBus.passengers),
-          bus_image: selectedBus.image,
-          total,
-        }),
-      });
+  try {
+    // 1️⃣ Submit the booking
+    const res = await fetch("/api/booking-form", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        full_name: fullName,
+        email,
+        phone,
+        trip_date: tripDate,
+        trip_time: tripTime,
+        notes,
+        pickup_location: pickupLocation,
+        dropoff_location: dropoffLocation,
+        duration,
+        bus_title: selectedBus.title,
+        bus_price: selectedBus.price,
+        bus_passengers: parseInt(selectedBus.passengers),
+        bus_image: selectedBus.image,
+        total,
+      }),
+    });
 
-      const data = await res.json();
-      if (data.success) {
-        setSuccess(true);
-        alert("Booking submitted successfully!");
-        // reset form
-        setFullName("");
-        setEmail("");
-        setPhone("");
-        setTripDate("");
-        setTripTime("");
-        setNotes("");
-        setAdditionalInfo(false);
-      } else {
-        alert("Error: " + data.error);
-      }
-    } catch (error: any) {
-      console.error(error);
-      alert("Something went wrong!");
-    } finally {
+    const bookingData = await res.json();
+
+    if (!bookingData.success) {
+      alert("Error submitting booking: " + bookingData.error);
       setLoading(false);
+      return;
     }
-  };
+
+    // 2️⃣ Booking submitted successfully
+    const bookingId = bookingData.booking.id; // or however your backend returns it
+
+    // 3️⃣ Create Stripe checkout session
+    const paymentRes = await fetch("/api/payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        booking_id: bookingId,
+        amount: Math.round(total * 100), // convert to cents
+        customer_name: fullName,
+        customer_email: email,
+      }),
+    });
+
+    const paymentData = await paymentRes.json();
+
+    if (paymentData.url) {
+      // 4️⃣ Redirect to Stripe Checkout
+      window.location.href = paymentData.url;
+    } else {
+      alert("Payment failed: " + (paymentData.error || "Unknown error"));
+    }
+  } catch (error: any) {
+    console.error(error);
+    alert("Something went wrong!");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <section className="flex justify-center items-center">

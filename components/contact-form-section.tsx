@@ -21,7 +21,7 @@ const ContactFormSection = () => {
     setSuccess(false);
 
     try {
-      const res = await fetch("http://localhost:3000/api/contact-form", {
+      const res = await fetch("/api/contact-form", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone, email, subject, message }),
