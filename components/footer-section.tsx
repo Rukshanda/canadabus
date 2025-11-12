@@ -42,10 +42,10 @@ export default function Footer() {
           <div className="flex-1 min-w-[160px]">
             <div className="font-medium text-primary-accent mb-2 uppercase text-2xl font-barlow-condensed pb-1">Quick Links</div>
             <ul className="space-y-2">
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Home</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> About</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Fleets</a></li>
-              <li><a href="#" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Contact</a></li>
+              <li><a href="/" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Home</a></li>
+              <li><a href="/about" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> About</a></li>
+              <li><a href="/fleets" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Fleets</a></li>
+              <li><a href="/contact" className="hover:text-primary-accent flex items-center gap-2 text-[17px] font-plus-jakarta-sans font-normal"><span className="text-primary-accent font-plus-jakarta-sans text-base">&rarr;</span> Contact</a></li>
             </ul>
           </div>
 
