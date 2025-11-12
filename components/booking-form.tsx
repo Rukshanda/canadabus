@@ -55,7 +55,7 @@ function InputField({
         onChange={onChange}
         type={type}
         readOnly={readOnly}
-        className="pl-9 h-12 bg-[#F3F3F3] border border-[#A7A7AA]"
+        className="pl-9 h-12 bg-[#F3F3F3] border border-[#A7A7AA] text-base!"
       />
     </div>
   );
@@ -324,7 +324,7 @@ export default function BookingForm() {
             </div>
           </CardHeader>
 
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 text-base">
             <h3 className="font-semibold text-base text-gray-800">Passenger Details</h3>
 
             <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={handleSubmit}>
@@ -360,7 +360,15 @@ export default function BookingForm() {
                 value={tripTime}
                 onChange={(e) => setTripTime(e.target.value)}
               />
-              <div className="md:col-span-2">
+                <div className="md:col-span-2 flex items-center gap-2">
+                <Checkbox
+                  id="additional"
+                  checked={additionalInfo}
+                  onCheckedChange={(checked) => setAdditionalInfo(Boolean(checked))}
+                />
+                <Label htmlFor="additional" className="text-base">Additional Information</Label>
+              </div>
+              <div className="md:col-span-2 text-base">
                 <Textarea
                   placeholder="Additional Notes"
                   value={notes}
@@ -369,14 +377,7 @@ export default function BookingForm() {
                 />
               </div>
 
-              <div className="md:col-span-2 flex items-center gap-2">
-                <Checkbox
-                  id="additional"
-                  checked={additionalInfo}
-                  onCheckedChange={(checked) => setAdditionalInfo(Boolean(checked))}
-                />
-                <Label htmlFor="additional">Additional Information</Label>
-              </div>
+            
 
               <div className="md:col-span-2 text-right">
                 <Button
