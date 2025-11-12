@@ -398,7 +398,7 @@ export default function BookingForm() {
         <Button
           variant="outline"
           onClick={() => setShowRideDetails(!showRideDetails)}
-          className="w-full flex justify-between text-sm border border-gray-300 rounded-md px-4 py-3"
+          className="w-full flex justify-between text-white font-plus-jakarta-sans font-semibold h-full  text-base border border-gray-300 bg-secondary-accent rounded-lg px-4 py-4"
         >
           <span>Ride Details</span>
           <ChevronDown
