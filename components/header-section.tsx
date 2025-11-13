@@ -1,25 +1,57 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Menu, X, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Dynamic header background logic
+  const headerClass = () => {
+    // Always black for booking pages
+    if (pathname.startsWith("/booking")) return "bg-black text-white";
+
+    // Homepage (mobile transparent → black when scrolled)
+    if (pathname === "/") {
+      if (isScrolled) {
+        return "bg-black text-white shadow-custom";
+      } else {
+        return "md:bg-white md:text-secondary-accent bg-transparent text-white";
+      }
+    }
+
+    // Other pages
+    return isScrolled
+      ? "bg-black text-white shadow-custom"
+      : "bg-white text-secondary-accent";
+  };
 
   return (
     <>
       {/* Header */}
-      <header className="bg-white shadow-sm border-b px-5 py-3 flex justify-center items-center text-secondary-accent">
+      <header
+        className={`fixed top-0 left-0 w-full z-50 px-5 py-3 flex justify-center items-center transition-colors duration-300 ${headerClass()}`}
+      >
         <div className="container px-6 md:px-20">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="w-[20%]">
               <div className="w-[120px] sm:w-[140px] md:w-[158px]">
                 <Image
-                  src="/assets/logo.png"
+                  src="/assets/logo-final-2.png"
                   alt="Logo"
                   width={158}
                   height={20}
@@ -33,7 +65,7 @@ const Header: React.FC = () => {
               <Link
                 href="/"
                 className={`transition ${
-                  pathname === "/" ? "text-primary-accent" : "hover:text-gray-300"
+                  pathname === "/" ? "text-primary-accent" : "hover:text-primary-accent"
                 }`}
               >
                 Home
@@ -41,7 +73,7 @@ const Header: React.FC = () => {
               <Link
                 href="/about-us"
                 className={`transition ${
-                  pathname === "/about-us" ? "text-primary-accent" : "hover:text-gray-300"
+                  pathname === "/about-us" ? "text-primary-accent" : "hover:text-primary-accent"
                 }`}
               >
                 About
@@ -49,7 +81,7 @@ const Header: React.FC = () => {
               <Link
                 href="/fleets"
                 className={`transition ${
-                  pathname === "/fleets" ? "text-primary-accent" : "hover:text-gray-300"
+                  pathname === "/fleets" ? "text-primary-accent" : "hover:text-primary-accent"
                 }`}
               >
                 Fleets
@@ -57,7 +89,7 @@ const Header: React.FC = () => {
               <Link
                 href="/contact-us"
                 className={`transition ${
-                  pathname === "/contact-us" ? "text-primary-accent" : "hover:text-gray-300"
+                  pathname === "/contact-us" ? "text-primary-accent" : "hover:text-primary-accent"
                 }`}
               >
                 Contact
@@ -68,12 +100,9 @@ const Header: React.FC = () => {
             <div className="flex items-center space-x-4 w-[20%] justify-end">
               <Search
                 size={18}
-                className="hidden md:inline-block cursor-pointer hover:text-gray-300 transition"
+                className="hidden md:inline-block cursor-pointer hover:text-primary-accent transition"
               />
-              <button
-                onClick={() => setIsOpen(true)}
-                className="md:hidden focus:outline-none"
-              >
+              <button onClick={() => setIsOpen(true)} className="md:hidden focus:outline-none">
                 <Menu size={22} />
               </button>
             </div>
@@ -83,7 +112,7 @@ const Header: React.FC = () => {
 
       {/* Sidebar for Mobile */}
       <div
-        className={`fixed top-0 right-0 h-full w-64 bg-[#1e1f20] text-white transform ${
+        className={`fixed top-0 right-0 h-full w-64 bg-secondary-accent text-white transform ${
           isOpen ? "translate-x-0" : "translate-x-full"
         } transition-transform duration-300 ease-in-out z-50 flex flex-col`}
       >
@@ -104,13 +133,13 @@ const Header: React.FC = () => {
         </div>
 
         {/* Navigation Links + Search */}
-        <div className="flex flex-col justify-start p-6 text-sm font-light flex-grow overflow-y-auto">
+        <div className="flex flex-col justify-start p-6 text-sm font-light grow overflow-y-auto">
           <nav className="flex flex-col space-y-6 mb-8">
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
               className={`transition ${
-                pathname === "/" ? "text-primary-accent" : "hover:text-gray-300"
+                pathname === "/" ? "text-primary-accent" : "hover:text-primary-accent"
               }`}
             >
               Home
@@ -119,9 +148,7 @@ const Header: React.FC = () => {
               href="/about-us"
               onClick={() => setIsOpen(false)}
               className={`transition ${
-                pathname === "/about-us"
-                  ? "text-primary-accent"
-                  : "hover:text-gray-300"
+                pathname === "/about-us" ? "text-primary-accent" : "hover:text-primary-accent"
               }`}
             >
               About
@@ -130,9 +157,7 @@ const Header: React.FC = () => {
               href="/fleets"
               onClick={() => setIsOpen(false)}
               className={`transition ${
-                pathname === "/fleets"
-                  ? "text-primary-accent"
-                  : "hover:text-gray-300"
+                pathname === "/fleets" ? "text-primary-accent" : "hover:text-primary-accent"
               }`}
             >
               Fleets
@@ -141,9 +166,7 @@ const Header: React.FC = () => {
               href="/contact-us"
               onClick={() => setIsOpen(false)}
               className={`transition ${
-                pathname === "/contact-us"
-                  ? "text-primary-accent"
-                  : "hover:text-gray-300"
+                pathname === "/contact-us" ? "text-primary-accent" : "hover:text-primary-accent"
               }`}
             >
               Contact

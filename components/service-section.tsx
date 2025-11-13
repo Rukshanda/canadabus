@@ -31,11 +31,11 @@ const Service: React.FC = () => {
           {/* Item 1 */}
           <div className="mb-6">
             <div className="flex flex-row gap-2 items-start">
-              <span className="text-primary-accent mr-2 text-xl md:text-2xl font-semibold leading-[25.6px] tracking-[-0.5px]">
+              <span className="text-primary-accent mr-2 text-xl md:text-2xl font-semibold leading-[25.6px] tracking-tight-small">
                 01.
               </span>
               <div>
-                <h3 className="text-secondary-accent text-xl md:text-2xl font-semibold mb-1 leading-[25.6px] tracking-[-0.5px]">
+                <h3 className="text-secondary-accent text-xl md:text-2xl font-semibold mb-1 leading-[25.6px] tracking-tight-small">
                   Travel Between Cities Easily and Comfortably
                   <p className="text-text-accent text-base mt-3 font-medium leading-relaxed font-plus-jakarta-sans">
                     We maintain rigorous standards for vehicle maintenance, driver training and
@@ -52,11 +52,11 @@ const Service: React.FC = () => {
           {/* Item 2 */}
           <div className="mb-6">
             <div className="flex flex-row gap-2 items-start">
-              <span className="text-primary-accent mr-2 text-xl md:text-2xl font-semibold leading-[25.6px] tracking-[-0.5px]">
+              <span className="text-primary-accent mr-2 text-xl md:text-2xl font-semibold leading-[25.6px] tracking-tight-small">
                 02.
               </span>
               <div>
-                <h3 className="text-secondary-accent text-xl md:text-2xl font-semibold mb-1 leading-[25.6px] tracking-[-0.5px]">
+                <h3 className="text-secondary-accent text-xl md:text-2xl font-semibold mb-1 leading-[25.6px] tracking-tight-small">
                   Save time and money – choose the bus
                   <p className="text-text-accent text-base mt-3 font-medium leading-relaxed font-plus-jakarta-sans">
                     Comfort, safety, and speed – everything for your journey. With us, always on
@@ -68,7 +68,7 @@ const Service: React.FC = () => {
           </div>
 
           {/* Button */}
-          <button className="bg-primary-accent transition-colors text-secondary-accent font-semibold text-base font-barlow-condensed py-6 px-8 rounded-lg w-1/2 md:w-1/3">
+          <button className="bg-primary-accent transition-colors text-secondary-accent font-semibold text-base font-barlow-condensed py-6 px-8 rounded-light w-1/2 md:w-1/3">
             READ MORE
           </button>
         </div>

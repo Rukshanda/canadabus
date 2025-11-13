@@ -59,7 +59,7 @@ export default function HomeVehicalsSection() {
           >
             {/* Left Arrow - hidden on small screens */}
             <CarouselPrevious
-              className="hidden md:flex absolute -left-8 sm:-left-12 lg:-left-16 z-20 w-10 h-10 rounded-full bg-primary-accent items-center justify-center shadow-md transition"
+              className="hidden md:flex absolute -left-8 sm:-left-12 lg:-left-16 z-20 w-10 h-10 rounded-full bg-primary-accent items-center justify-center shadow-custom transition"
               aria-label="Previous"
             >
               <ArrowLeft className="text-secondary-accent w-5 h-5" />
@@ -78,7 +78,7 @@ export default function HomeVehicalsSection() {
 
             {/* Right Arrow - hidden on small screens */}
             <CarouselNext
-              className="hidden md:flex absolute -right-8 sm:-right-12 lg:-right-16 z-20 w-10 h-10 rounded-full bg-primary-accent items-center justify-center shadow-md transition"
+              className="hidden md:flex absolute -right-8 sm:-right-12 lg:-right-16 z-20 w-10 h-10 rounded-full bg-primary-accent items-center justify-center shadow-custom transition"
               aria-label="Next"
             >
               <ArrowRight className="text-secondary-accent w-5 h-5" />

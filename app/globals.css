@@ -74,10 +74,34 @@
   --color-secondary-accent: var(--secondary-accent);
   --color-text-accent: var(--text-accent);
   --color-border-accent: var(--border-accent);
+  --color-input-background: var(--input-background);
+  --color-form-icon-color: var(--icon-color);
+  --color-icon-bg-cl: var(--icon-bg);
+  --color-form-input-color: var(--input-color);
+  --color-form-border-color: var(--border-color);
   --font-barlow-condensed: 'Barlow Condensed', sans-serif;
   --font-plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;
+  --text-normal: 18px;
+  --text-extra-normal: 17px;
+  --text-10xl: 80px;
+  --text-15xl: 150px;
+  --text-12xl: 120px;
 
+  --leading-19: 19px;
+  --leading-25: 25px;
+  --leading-150: 150px;
+  --leading-50: 50px;
+  --leading-100: 100px;
 
+  
+
+  --tracking-tight-large: -2.5px;
+  --tracking-tight-small: -0.5px;
+  --tracking-wide-large: 5px;
+
+  --shadow-custom: 0px 6px 12px 0px #0000000D;
+
+  --rounded-light: 4px;
 
 
 
@@ -130,9 +154,11 @@
   --secondary-accent: #1D1F21;
   --text-accent: #777777;
   --border-accent: #E5E7EB;
-
-
-
+  --input-background: #DDDDDD;
+  --icon-color: #515151;
+  --input-color: #F3F3F3;
+  --border-color: #A7A7AA;
+  --icon-bg: #F6F6F6;
 
 
 

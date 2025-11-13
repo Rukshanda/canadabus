@@ -49,7 +49,7 @@ const BookingCard = ({
   };
 
   return (
-    <div className="border rounded-lg overflow-hidden shadow-sm bg-white hover:shadow-md transition-all duration-300 font-barlow">
+    <div className="border rounded-light overflow-hidden shadow-sm bg-white hover:shadow-custom transition-all duration-300 font-barlow">
       <div className="relative w-full h-56 md:h-60">
         <Image src={image} alt={title} fill className="object-contain" />
       </div>
@@ -78,9 +78,9 @@ const BookingCard = ({
 
         <button
           onClick={() => setShowBreakdown(!showBreakdown)}
-          className="flex items-center text-sm mt-3 border w-full justify-between px-4 py-4 rounded-lg bg-[#DDDDDD] transition"
+          className="flex items-center text-sm mt-3 border w-full justify-between px-4 py-4 rounded-light bg-[#DDDDDD] transition"
         >
-          <div className="flex items-center gap-2 text-[#777777] font-barlow-condensed text-lg">
+          <div className="flex items-center gap-2 text-text-accent font-barlow-condensed text-lg">
             <Tag size={14} className="text-secondary-accent" /> Price Breakdown
           </div>
           <p className="text-secondary-accent font-barlow-condensed text-lg font-semibold">
@@ -89,22 +89,22 @@ const BookingCard = ({
         </button>
 
         {showBreakdown && (
-          <div className="border rounded-lg p-4 mt-3 bg-gray-50 font-barlow-condensed text-lg">
+          <div className="border rounded-light p-4 mt-3 bg-input-background font-barlow-condensed text-lg">
             <div className="flex justify-between font-medium mb-2">
-              <p className="flex items-center gap-1 text-lg text-[#777777]">
+              <p className="flex items-center gap-1 text-lg text-text-accent">
                 <Tag size={14} /> Price Breakdown
               </p>
               <p className="font-semibold text-secondary-accent">${total.toFixed(0)}</p>
             </div>
-            <div className="flex justify-between text-base text-[#777777]">
+            <div className="flex justify-between text-base text-text-accent">
               <p>Base Price</p>
               <p>${price}</p>
             </div>
-            <div className="flex justify-between text-base text-[#777777]">
+            <div className="flex justify-between text-base text-text-accent">
               <p>Gratuity (15%)</p>
               <p>${gratuity.toFixed(0)}</p>
             </div>
-            <div className="flex justify-between text-base text-[#777777]">
+            <div className="flex justify-between text-base text-text-accent">
               <p>GST (5%)</p>
               <p>${gst.toFixed(0)}</p>
             </div>
@@ -113,7 +113,7 @@ const BookingCard = ({
 
         <button
           onClick={handleSelect}
-          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-lg font-semibold hover:bg-[#b09046] transition"
+          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold  transition"
         >
           SELECT BUS
         </button>

@@ -55,8 +55,8 @@ export default function TestimonialCarousel() {
 
               </div>
               <div className="hidden md:flex gap-5 absolute right-0">
-                <CarouselPrevious className="static bg-primary-accent hover:bg-[#c3a75d] text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-md" />
-                <CarouselNext className="static bg-primary-accent hover:bg-[#c3a75d] text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-md" />
+                <CarouselPrevious className="static bg-primary-accent hover:bg-primary-accent/90 text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-custom" />
+                <CarouselNext className="static bg-primary-accent hover:bg-primary-accent/90 text-secondary-accent rounded-full w-15 h-15 flex items-center justify-center shadow-custom" />
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function TestimonialCarousel() {
                 key={i}
                 className="basis-full flex justify-center sm:basis-1/2 sm:justify-start lg:basis-[34.3333%] px-6"
               >
-                <Card className="px-8 py-10 w-full max-w-[430px] h-[500px] text-center flex justify-center items-center shadow-[3px_3px_9px_0px_#A4A4BA33] rounded-none border border-[#DDDDDD] hover:shadow-lg transition-shadow duration-300">
+                <Card className="px-8 py-10 w-full max-w-[430px] h-[500px] text-center flex justify-center items-center shadow-[3px_3px_9px_0px_#A4A4BA33] rounded-none border border-input-background hover:shadow-lg transition-shadow duration-300">
                   <Quote className="text-primary-accbg-prismary-accent mx-auto mb-4" size={26} />
                   <CardContent className="text-muted-foreground text-sm italic leading-relaxed">
                     {item.text}
@@ -92,8 +92,8 @@ export default function TestimonialCarousel() {
 
           {/* === Arrows below for mobile === */}
           <div className="flex md:hidden gap-2 justify-center mt-10">
-            <CarouselPrevious className="static bg-white hover:bg-white text-secondary-accent rounded-full w-12 h-12 flex items-center justify-center shadow-md" />
-            <CarouselNext className="static bg-white hover:bg-white text-secondary-accent rounded-full w-12 h-12 flex items-center justify-center shadow-md" />
+            <CarouselPrevious className="static bg-white hover:bg-white text-secondary-accent rounded-full w-12 h-12 flex items-center justify-center shadow-custom" />
+            <CarouselNext className="static bg-white hover:bg-white text-secondary-accent rounded-full w-12 h-12 flex items-center justify-center shadow-custom" />
           </div>
         </Carousel>
       </div>

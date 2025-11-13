@@ -14,7 +14,7 @@ const OrderPlacedSection = () => {
       </div>
 
       {/* Map */}
-      <div className="mt-6 w-full max-w-4xl rounded-lg overflow-hidden shadow-md">
+      <div className="mt-6 w-full max-w-4xl rounded-light overflow-hidden shadow-custom">
         <Image
           src="/assets/map.jpg" // replace with your actual map image
           alt="Map showing route"
@@ -25,7 +25,7 @@ const OrderPlacedSection = () => {
       </div>
 
       {/* Reservation Card (visible in mobile view prominently) */}
-      {/* <div className="mt-10 w-full max-w-sm md:max-w-md bg-gray-50 rounded-2xl shadow-md border border-gray-200 p-6 text-center md:hidden">
+      {/* <div className="mt-10 w-full max-w-sm md:max-w-md bg-gray-50 rounded-2xl shadow-custom border border-gray-200 p-6 text-center md:hidden">
         <div className="flex flex-col items-center space-y-2">
           <div className="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
             <CheckCircle className="text-white w-6 h-6" />

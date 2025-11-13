@@ -1,18 +1,18 @@
 import Image from "next/image";
 
 const benefits = [
-  { img: "/assets/home/waiting-room-icon.png", title: "Free Waiting Time" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Door-to-Door Service" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Meet & Greet" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Private Transfer" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Flight Tracking" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Licensed Chauffeurs" },
-  { img: "/assets/home/waiting-room-icon.png", title: "Instant Confirmation" },
+  { img: "/assets/home/waiting-room.png", title: "Free Waiting Time" },
+  { img: "/assets/home/door-to-door-service.png", title: "Door-to-Door Service" },
+  { img: "/assets/home/meet-greet.png", title: "Meet & Greet" },
+  { img: "/assets/home/private-transfer.png", title: "Private Transfer" },
+  { img: "/assets/home/flight-tracking.png", title: "Flight Tracking" },
+  { img: "/assets/home/licensed-chauffeurs.png", title: "Licensed Chauffeurs" },
+  { img: "/assets/home/instant-confirmation.png", title: "Instant Confirmation" },
 ];
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-secondary-accent text-white py-16 px-6 md:px-10 lg:px-20 lg:min-h-[130vh] flex justify-center mb-40  md:mb-50">
+    <section className="bg-secondary-accent text-white py-16 lg:min-h-[130vh] flex justify-center mb-40  md:mb-50">
       <div className="container px-6 md:px-20">
 
 
@@ -40,16 +40,16 @@ export default function BenefitsSection() {
               
             >
                 <div className="flex flex-col items-center text-center">
-                         <div className="mb-3 flex items-center justify-center w-12 h-12 rounded-full bg-[#222222] border border-secondary-accent/30 overflow-hidden">
+                <div className="mb-3 flex items-center justify-center w-12 h-12  border border-secondary-accent/30 overflow-hidden">
                 <Image
                   src={img}
                   alt={title}
                   width={48}
                   height={48}
-                  className="object-contain"
+                  className="object-contain w-full"
                 />
               </div>
-              <p className="text-sm font-medium uppercase tracking-tight text-gray-300">
+              <p className="text-sm font-medium uppercase tracking-tight text-white">
                 {title}
               </p>
                 </div>

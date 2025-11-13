@@ -73,7 +73,7 @@ export default function ServiceAreaSection() {
           {services.map((s, i) => (
             <article
               key={i}
-              className="relative h-[320px] sm:h-[360px] md:h-[380px] lg:h-[420px] overflow-hidden  shadow-md"
+              className="relative h-80 sm:h-[360px] md:h-[380px] lg:h-[420px] overflow-hidden  shadow-custom"
               aria-label={s.title}
             >
               {/* Image */}
@@ -88,11 +88,11 @@ export default function ServiceAreaSection() {
               </div>
 
               {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/35 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/55 via-black/35 to-transparent" />
 
               {/* Title + Arrow */}
               <div className="absolute left-4 bottom-4 right-4 pb-4 flex items-center justify-between">
-                <h3 className="text-white text-xl md:text-2xl font-semibold tracking-wider uppercase font-barlow-condensed leading-[31.2px] tracking-[-0.5px]">
+                <h3 className="text-white text-xl md:text-2xl font-semibold tracking-wider uppercase font-barlow-condensed leading-[31.2px]">
                   {s.title}
                 </h3>
                 <ArrowRight
@@ -110,7 +110,7 @@ export default function ServiceAreaSection() {
           {locations.map((loc, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-lg py-4 px-6 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
+              className="bg-white rounded-light py-4 px-6 text-center text-sm md:text-base font-bold font-plus-jakarta-sans text-secondary-accent"
             >
               {loc}
             </div>
