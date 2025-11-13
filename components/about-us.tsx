@@ -8,13 +8,13 @@ const AboutUs: React.FC = () => {
   <div className="grid grid-cols-1 md:grid-cols-2 gap-15 md:gap-20">
         {/* Left Side - Title & Intro */}
         <div>
-          <h2 className="text-7xl md:text-[150px] text-center md:text-left font-semibold font-barlow-condensed leading-[70px] md:leading-[150px] tracking-[-2.5px] mb-6">
+          <h2 className="text-7xl md:text-15xl text-center md:text-left font-semibold font-barlow-condensed leading-13 md:leading-150 tracking-tight-large mb-6">
             <span className="text-secondary-accent">ABOUT </span>
-            <span className="text-[#d6b25e]">A</span>
+            <span className="text-primary-accent">A</span>
           
-            <span className="text-[#d6b25e]"> CITY LIMOS</span>
+            <span className="text-primary-accent"> CITY LIMOS</span>
           </h2>
-          <p className="text-3xl text-secondary-accent font-semibold font-barlow-condensed leading-[32px]">
+          <p className="text-3xl text-secondary-accent font-semibold font-barlow-condensed leading-8">
             FOUNDED IN 2004, A CITY LIMOS HAS GROWN INTO A TRUSTED NAME FOR
             PREMIUM LIMOUSINE AND PARTY-BUS SERVICES IN THE EDMONTON MARKET.
           </p>
@@ -26,7 +26,7 @@ const AboutUs: React.FC = () => {
             <h3 className="text-xl md:text-2xl font-bold text-secondary-accent font-barlow-condensed mb-2">
               OUR STORY
             </h3>
-            <p className="text-sm sm:text-[18px] text-text-accent font-plus-jakarta-sans leading-[25px]">
+            <p className="text-sm sm:text-normal text-text-accent font-plus-jakarta-sans leading-25">
               Our fleet includes a wide range of luxury vehicles — from classic
               Rolls Royces and sleek Teslas to spacious party buses and stretch
               limousines. We serve a diverse set of occasions: weddings, proms
@@ -42,7 +42,7 @@ const AboutUs: React.FC = () => {
             <h3 className="text-xl md:text-2xl font-bold text-secondary-accent mb-2 font-barlow-condensed">
               OUR MISSION
             </h3>
-            <p className="text-sm sm:text-[18px] text-text-accent font-plus-jakarta-sans leading-[25px]">
+            <p className="text-sm sm:text-normal text-text-accent font-plus-jakarta-sans leading-25">
               Our mission is simple: to provide safe, comfortable and
               exceptional transportation experiences that exceed our clients’
               expectations. We believe that every ride — whether it’s a short

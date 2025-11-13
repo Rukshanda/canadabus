@@ -27,12 +27,12 @@ const StepBreadcrumb = () => {
         <div className="hidden md:flex items-center justify-between px-4 container md:px-20">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-1 text-[18px] font-medium text-gray-800"
+            className="flex items-center gap-1 text-normal font-medium text-gray-800"
           >
             <ChevronLeft size={16} />
             Back
           </button>
-          <span className="text-[18px] font-semibold">
+          <span className="text-normal font-semibold">
             {steps[currentStepIndex]?.text || "Booking Options"}
           </span>
         </div>
@@ -51,9 +51,9 @@ const StepBreadcrumb = () => {
                   className={cn(
                     "flex items-center justify-center w-7 h-7 rounded-full text-white text-sm font-semibold transition-colors",
                     isActive
-                      ? "bg-[#2f363f]"
+                      ? "bg-secondary-accent"
                       : isCompleted
-                      ? "bg-[#2f363f]/70"
+                      ? "bg-secondary-accent/70"
                       : "bg-gray-400"
                   )}
                 >

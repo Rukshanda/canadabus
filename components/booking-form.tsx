@@ -48,14 +48,14 @@ function InputField({
 }: InputFieldProps) {
   return (
     <div className="relative">
-      <Icon className="absolute left-3 top-4 h-4 w-4 text-gray-400" />
+      <Icon className="absolute left-3 top-4 h-4 w-4 text-form-icon-color" />
       <Input
         placeholder={placeholder}
         value={value}
         onChange={onChange}
         type={type}
         readOnly={readOnly}
-        className="pl-9 h-12 bg-[#F3F3F3] border border-[#A7A7AA] text-base!"
+        className="pl-9 h-12 bg-form-input-color border border-form-border-color text-base!"
       />
     </div>
   );
@@ -154,14 +154,14 @@ export default function BookingForm() {
   return (
     <section className="flex justify-center items-center">
       {/* ---------- DESKTOP VERSION (unchanged) ---------- */}
-      <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-8 w-full container py-10 font-barlow-condensed px-4 md:px-20">
+      <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-8 w-full container py-20 font-barlow-condensed  px-4 md:px-20">
         {/* LEFT COLUMN */}
         <div className="space-y-6">
           {/* Pickup Trip Details */}
-          <Card className="shadow-md border border-gray-200 rounded-lg">
+          <Card className="shadow-custom rounded-light">
             <CardHeader className="">
-              <CardTitle className="text-base font-semibold text-gray-800 flex items-center gap-2  border-b border-[#A7A7AA] pb-3">
-                <div className="w-7 h-7 flex items-center justify-center bg-secondary-accent text-white rounded-lg relative z-10">
+              <CardTitle className="text-base font-semibold text-secondary-accent flex items-center gap-2  border-b border-form-border-color pb-3">
+                <div className="w-7 h-7 flex items-center justify-center bg-secondary-accent text-white rounded-light relative z-10">
                   <ArrowRight className="w-4 h-4 text-white" />
                 </div>
                 Pickup Trip Details
@@ -186,7 +186,7 @@ export default function BookingForm() {
                 </div>
 
                 {/* Connector line */}
-                <div className="absolute left-[13px] h-[44px] top-[28px] w-[3px] bg-gray-300" />
+                <div className="absolute left-[13px] h-11 top-7 w-[3px] bg-[#878686]" />
 
                 {/* Drop Location */}
                 <div className="flex items-start gap-3">
@@ -213,16 +213,16 @@ export default function BookingForm() {
           </Card>
 
           {/* Price Breakdown */}
-          <Card className="shadow-md border border-gray-200">
+          <Card className="shadow-custom">
             <CardHeader className="pb-2 flex justify-between items-center">
-              <CardTitle className="text-base text-gray-800 font-semibold flex items-center gap-2">
+              <CardTitle className="text-base text-secondary-accent font-semibold flex items-center gap-2">
                 <ArrowRight className="w-4 h-4 text-secondary-acbg-secondary-accent" />
                 Price Breakdown
               </CardTitle>
               <Button
                 variant="ghost"
                 size="sm"
-                className=" py-2 px-4 rounded-full text-secondary-accent bg-[#D9D9D9]"
+                className=" py-2 px-4 rounded-full text-secondary-accent bg-gray-300"
               >
                 <Pencil className="w-4 h-4" />
                 Edit
@@ -230,7 +230,7 @@ export default function BookingForm() {
             </CardHeader>
 
             <CardContent className="text-base space-y-2">
-              <div className="border-b border-dotted border-[#A7A7AA] pb-2 w-full">
+              <div className="border-b border-dotted border-form-border-color pb-2 w-full">
                 <div className="flex justify-between">
                   <div className="flex items-center gap-1">
                     <div className="w-5 h-5 flex items-center justify-center bg-secondary-accent text-white rounded-sm relative z-10">
@@ -244,7 +244,7 @@ export default function BookingForm() {
               </div>
 
               <div className="flex justify-between items-center">
-                <p className="font-medium text-gray-700 text-base">Total price</p>
+                <p className="font-medium text-black text-base">Total price</p>
                 <p className="text-base font-semibold">${total}</p>
               </div>
 
@@ -264,7 +264,7 @@ export default function BookingForm() {
         </div>
 
         {/* RIGHT COLUMN */}
-        <Card className="lg:col-span-2 shadow-md border border-gray-200">
+        <Card className="lg:col-span-2 shadow-custom">
           <CardHeader className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
             <div className="flex items-center gap-4">
               <Image
@@ -295,7 +295,7 @@ export default function BookingForm() {
                   {[Wifi, Bluetooth, Music, RockingChair].map((Icon, index) => (
                     <div
                       key={index}
-                      className="w-8 h-8 rounded-full border border-secondary-accent bg-gray-100 flex items-center justify-center text-gray-600 shadow-sm"
+                      className="w-8 h-8 rounded-full border border-secondary-accent bg-icon-bg-cl flex items-center justify-center text-secondary-accent shadow-sm"
                     >
                       <Icon className="w-4 h-4" />
                     </div>
@@ -306,7 +306,7 @@ export default function BookingForm() {
 
             <div className="text-right space-y-1">
               <div className="flex flex-col items-end gap-10 text-xs">
-                <Button className="bg-secondary-accent text-[10px] flex items-center gap-4 text-white hover:bg-gray-800 px-12 rounded-lg">
+                <Button className="bg-secondary-accent text-[10px] flex items-center gap-4 text-white hover:bg-secondary-accent px-12 rounded-light">
                   <span>Select Vehicle</span>
                   <ArrowRight className="w-0.5 h-0.5" />
                 </Button>
@@ -325,7 +325,7 @@ export default function BookingForm() {
           </CardHeader>
 
           <CardContent className="space-y-6 text-base">
-            <h3 className="font-semibold text-base text-gray-800">Passenger Details</h3>
+            <h3 className="font-semibold text-base text-secondary-accent">Passenger Details</h3>
 
             <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={handleSubmit}>
               <InputField
@@ -382,7 +382,7 @@ export default function BookingForm() {
               <div className="md:col-span-2 text-right">
                 <Button
                   type="submit"
-                  className="bg-secondary-accent text-white hover:bg-gray-800 px-8 py-6 rounded-lg"
+                  className="bg-secondary-accent text-white hover:bg-secondary-acctext-secondary-accent px-8 py-6 rounded-light"
                   disabled={loading}
                 >
                   {loading ? "Submitting..." : "CONTINUE TO PAYMENT"}
@@ -394,11 +394,11 @@ export default function BookingForm() {
       </div>
 
       {/* ---------- MOBILE VERSION (new) ---------- */}
-      <div className="md:hidden w-full container py-6 px-4 font-barlow-condensed space-y-6">
+      <div className="md:hidden w-full container py-10 px-4 font-barlow-condensed space-y-6">
         <Button
           variant="outline"
           onClick={() => setShowRideDetails(!showRideDetails)}
-          className="w-full flex justify-between text-white font-plus-jakarta-sans font-semibold h-full  text-base border border-gray-300 bg-secondary-accent rounded-lg px-4 py-4"
+          className="w-full flex justify-between text-white font-plus-jakarta-sans font-semibold h-full  text-base bg-secondary-accent rounded-light px-4 py-4"
         >
           <span>Ride Details</span>
           <ChevronDown
@@ -407,7 +407,7 @@ export default function BookingForm() {
         </Button>
 
         {showRideDetails && (
-          <div className="bg-gray-50 rounded-md border border-gray-200 p-4 space-y-2">
+          <div className="bg-gray-50 rounded-md p-4 space-y-2">
             <Image
               src={selectedBus.image}
               alt="Party Bus"
@@ -425,7 +425,7 @@ export default function BookingForm() {
               {[Wifi, Bluetooth, Music, RockingChair].map((Icon, i) => (
                 <div
                   key={i}
-                  className="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-600"
+                  className="w-8 h-8 rounded-full border border-secondary-accent flex items-center justify-center text-secondary-accent"
                 >
                   <Icon className="w-4 h-4" />
                 </div>
@@ -438,9 +438,9 @@ export default function BookingForm() {
           </div>
         )}
 
-        <Card className="shadow-md border border-gray-200">
+        <Card className="shadow-custom border border-gray-200">
           <CardContent className="space-y-4 p-6">
-            <h3 className="font-semibold text-base text-gray-800 mb-4">Passenger Details</h3>
+            <h3 className="font-semibold text-base text-secondary-accent mb-4">Passenger Details</h3>
 
             <form className="grid grid-cols-1 gap-4" onSubmit={handleSubmit}>
               <InputField
@@ -492,7 +492,7 @@ export default function BookingForm() {
 
               <Button
                 type="submit"
-                className="w-full bg-secondary-accent text-white hover:bg-gray-800 py-4 rounded-lg"
+                className="w-full bg-secondary-accent text-white hover:bg-secondary-acctext-secondary-accent py-4 rounded-light"
                 disabled={loading}
               >
                 {loading ? "Submitting..." : "CONTINUE TO PAYMENT"}

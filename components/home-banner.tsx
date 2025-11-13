@@ -28,23 +28,22 @@ const HomeBanner: React.FC = () => {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/assets/home/home-bg.jpg')",
-            transform: "scaleX(-1)",
+            backgroundImage: "url('/assets/home/home-bg.png')"
           }}
         ></div>
 
         <div className="absolute inset-0 bg-secondary-accent/50"></div>
 
-        <div className="relative z-10 container mx-auto px-6 md:px-20 py-10 md:py-5 flex flex-col gap-5">
+        <div className="relative z-10 container mx-auto px-6 md:px-20 pt-35 pb-20 flex flex-col gap-5">
           <div className="w-full md:w-1/2 text-center md:text-left flex flex-col gap-5 items-center md:items-start">
             <div className="w-full md:w-1/2">
-              <h1 className="text-white text-[80px] md:text-[120px] font-semibold leading-[80px] md:leading-[100.5px] tracking-[-2.5px]">
+              <h1 className="text-white text-10xl md:text-12xl font-semibold leading-20 md:leading-100 tracking-tight-large">
                 <span className="text-primary-accent"> EDMONTON'S </span>
                 <span className="block md:hidden">PREMIER LUXURY TRANSPORT</span>
                 <span className="hidden md:block">PREMIER LUXURY TRANSPORTATION</span>
               </h1>
             </div>
-            <p className="mt-4 text-base md:text-2xl text-gray-200 leading-[28.8px] tracking-[-0.5px] font-medium">
+            <p className="mt-4 text-base md:text-2xl text-gray-200 leading-[28.8px] tracking-tight-small font-medium">
               WITH OVER 20 YEARS OF EXPERIENCE SERVING ALBERTA AND THE SURROUNDING REGION, WE
               SPECIALIZE IN UNFORGETTABLE TRAVEL FOR WEDDINGS, GRADUATIONS, CORPORATE EVENTS, NIGHTS
               OUT, AND AIRPORT TRANSFERS.
@@ -52,11 +51,11 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* === Booking Bar (Desktop) === */}
-          <div className="hidden md:flex bg-white backdrop-blur-sm rounded-lg mt-8 py-4 px-8 items-center gap-4 shadow-lg">
+          <div className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4 shadow-lg">
             {/* Pickup */}
-            <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-[355px] h-[79px] bg-white">
+            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
               <div className="flex items-end gap-2 w-full">
-                <MapPin className="w-8 h-8 text-[#777777]" />
+                <MapPin className="w-8 h-8 text-text-accent" />
                 <div className="flex items-end justify-between w-full">
                   <div>
                     <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -74,9 +73,9 @@ const HomeBanner: React.FC = () => {
             </div>
 
             {/* Drop-off */}
-            <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-[355px] h-[79px] bg-white">
+            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
               <div className="flex items-end gap-2 w-full">
-                <MapPin className="w-8 h-8 text-[#777777]" />
+                <MapPin className="w-8 h-8 text-text-accent" />
                 <div className="flex items-end justify-between w-full">
                   <div>
                     <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -94,9 +93,9 @@ const HomeBanner: React.FC = () => {
             </div>
 
             {/* Duration */}
-            <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-[355px] h-[79px] bg-white">
+            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
               <div className="flex items-end gap-2 w-full">
-                <Clock className="w-8 h-8 text-[#777777]" />
+                <Clock className="w-8 h-8 text-text-accent" />
                 <div className="w-full">
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
                     Duration
@@ -120,7 +119,7 @@ const HomeBanner: React.FC = () => {
             {/* Button */}
             <button
               onClick={handleBookNow}
-              className="bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-lg px-3 py-2 w-[355px] h-[79px]"
+              className="bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-light px-3 py-2 w-[355px] h-[79px]"
             >
               BOOK NOW
             </button>
@@ -132,9 +131,9 @@ const HomeBanner: React.FC = () => {
       <section className="md:hidden w-full bg-white py-6">
         <div className="container mx-auto px-6 flex flex-col gap-4">
           {/* Pickup */}
-          <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-full bg-white">
+          <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
             <div className="flex items-end gap-2 w-full">
-              <MapPin className="w-8 h-8 text-[#777777]" />
+              <MapPin className="w-8 h-8 text-text-accent" />
               <div className="flex items-end justify-between w-full">
                 <div>
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -152,9 +151,9 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* Drop-off */}
-          <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-full bg-white">
+          <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
             <div className="flex items-end gap-2 w-full">
-              <MapPin className="w-8 h-8 text-[#777777]" />
+              <MapPin className="w-8 h-8 text-text-accent" />
               <div className="flex items-end justify-between w-full">
                 <div>
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -172,9 +171,9 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* Duration */}
-          <div className="flex items-center justify-between border border-border-accent rounded-lg px-3 py-2 w-full bg-white">
+          <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
             <div className="flex items-end gap-2 w-full">
-              <Clock className="w-8 h-8 text-[#777777]" />
+              <Clock className="w-8 h-8 text-text-accent" />
               <div className="flex items-end justify-between w-full">
                 <div>
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -200,7 +199,7 @@ const HomeBanner: React.FC = () => {
           {/* Button */}
           <button
             onClick={handleBookNow}
-            className="bg-primary-accent text-secondary-accent font-bold text-xl md:text-2xl rounded-lg font-barlow-condensed px-3 py-2 h-[70px]"
+            className="bg-primary-accent text-secondary-accent font-bold text-xl md:text-2xl rounded-light font-barlow-condensed px-3 py-2 h-[70px]"
           >
             SEARCH
           </button>

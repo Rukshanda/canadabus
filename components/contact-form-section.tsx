@@ -88,7 +88,7 @@ const ContactFormSection = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full pl-9 p-3 border border-[#00000033] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
+                    className="w-full pl-9 p-3 border border-secondary-accent bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
                   />
                 </div>
                 <div className="relative">
@@ -99,7 +99,7 @@ const ContactFormSection = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
-                    className="w-full pl-9 p-3 border border-[#00000033] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
+                    className="w-full pl-9 p-3 border border-secondary-accent bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
                   />
                 </div>
               </div>
@@ -114,7 +114,7 @@ const ContactFormSection = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full pl-9 p-3 border border-[#00000033] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
+                    className="w-full pl-9 p-3 border border-secondary-accent bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
                   />
                 </div>
                 <div className="relative">
@@ -125,7 +125,7 @@ const ContactFormSection = () => {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     required
-                    className="w-full pl-9 p-3 border border-[#00000033] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
+                    className="w-full pl-9 p-3 border border-secondary-accent bg-white text-sm focus:outline-none focus:ring-1 focus:ring-primary-accent"
                   />
                 </div>
               </div>
@@ -139,7 +139,7 @@ const ContactFormSection = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
-                  className="w-full pl-9 p-3 border border-[#00000033] bg-white text-sm resize-none focus:outline-none focus:ring-1 focus:ring-primary-accent"
+                  className="w-full pl-9 p-3 border border-secondary-accent bg-white text-sm resize-none focus:outline-none focus:ring-1 focus:ring-primary-accent"
                 ></textarea>
               </div>
 
@@ -152,7 +152,7 @@ const ContactFormSection = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`bg-primary-accent hover:bg-[#b69345] text-black text-sm uppercase px-8 py-3 transition-all ${
+                  className={`bg-primary-accent hover:bg-primary-accent/90 text-black text-sm uppercase px-8 py-3 transition-all ${
                     loading ? "opacity-60 cursor-not-allowed" : ""
                   }`}
                 >

@@ -23,7 +23,7 @@ const Banner = ({
 
       {/* Content */}
       <div className="relative z-10 text-white px-6 font-barlow-condensed">
-        <h1 className="text-[60px] md:text-[80px] font-semibold font-barlow-condensed tracking-[-0.5px] mb-2">
+        <h1 className="text-6xl md:text-10xl font-semibold font-barlow-condensed tracking-tight-small mb-2">
           {title}
         </h1>
         <div className="text-sm md:text-base text-white font-barlow-condensed">
