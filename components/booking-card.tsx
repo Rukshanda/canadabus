@@ -3,14 +3,13 @@
 import { useState } from "react";
 import { Tag, Star, Users } from "lucide-react";
 import Image from "next/image";
-import { useBookingStore } from "@/lib/store/useBookingStore";
+import { useBookingStore, busRates } from "@/lib/store/useBookingStore";
 
 interface BookingCardProps {
   id: number;
   image: string;
   title: string;
-  passengers: string;
-  price: number;
+  passengers: number;
   rating: number;
   reviews: number;
   features: string[];
@@ -22,40 +21,48 @@ const BookingCard = ({
   image,
   title,
   passengers,
-  price,
   rating,
   reviews,
   features,
   onSelect,
 }: BookingCardProps) => {
   const [showBreakdown, setShowBreakdown] = useState(false);
-  const [loading, setLoading] = useState(false); // loader state
+  const [loading, setLoading] = useState(false);
+
+  const duration = useBookingStore((state) => state.duration);
   const setSelectedBus = useBookingStore((state) => state.setSelectedBus);
 
-  const gratuity = price * 0.15;
-  const gst = price * 0.05;
-  const total = price + gratuity + gst;
+  // Find the correct bus rate based on title + passengers
+  const rateEntry = busRates.find(
+    (b) => b.title === title && b.passengers === passengers
+  );
+
+  const basePrice = (rateEntry?.hourlyRate || 0) * duration;
+  const gratuity = basePrice * 0.15;
+  const gst = basePrice * 0.05;
+  const total = basePrice + gratuity + gst;
 
   const handleSelect = async () => {
-    setLoading(true); // start loader
+    setLoading(true);
+
+    // Update Zustand store
     setSelectedBus({
       id,
       image,
       title,
       passengers,
-      price,
       rating,
       reviews,
       features,
     });
 
     if (onSelect) {
-      // small delay so spinner is visible
+      // Optional delay for UX
       await new Promise((resolve) => setTimeout(resolve, 500));
-      onSelect(); // navigate to next page
+      onSelect();
     }
 
-    setLoading(false); // stop loader (optional if navigation occurs immediately)
+    setLoading(false);
   };
 
   return (
@@ -71,11 +78,10 @@ const BookingCard = ({
 
         <div className="flex items-center gap-12 text-sm text-text-accent">
           <p className="flex items-center gap-1">
-            <Star size={14} className="text-secondary-accent" /> {rating} (
-            {reviews} Reviews)
+            <Star size={14} className="text-secondary-accent" /> {rating} ({reviews} Reviews)
           </p>
           <p className="flex items-center gap-1">
-            <Users size={14} className="text-secondary-accent" /> {passengers}
+            <Users size={14} className="text-secondary-accent" /> {passengers} Passengers
           </p>
         </div>
 
@@ -111,15 +117,15 @@ const BookingCard = ({
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Base Price</p>
-              <p>${price}</p>
+              <p>${basePrice.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Gratuity (15%)</p>
-              <p>${gratuity.toFixed(0)}</p>
+              <p>${gratuity.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>GST (5%)</p>
-              <p>${gst.toFixed(0)}</p>
+              <p>${gst.toFixed(2)}</p>
             </div>
           </div>
         )}

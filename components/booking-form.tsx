@@ -167,7 +167,7 @@ export default function BookingForm() {
       duration,
       bus_title: selectedBus.title,
       bus_price: selectedBus.price,
-      bus_passengers: parseInt(selectedBus.passengers),
+      bus_passengers: selectedBus.passengers,
       bus_image: selectedBus.image,
       total,
     };
@@ -227,9 +227,7 @@ export default function BookingForm() {
                     <p className="text-secondary-accent font-semibold text-base">
                       {pickupLocation || "Chicago O'Hare International Airport"}
                     </p>
-                    <p className="text-text-accent text-base">
-                      West O'Hare Avenue, Chicago, IL, USA
-                    </p>
+                   
                   </div>
                 </div>
 
@@ -245,9 +243,7 @@ export default function BookingForm() {
                     <p className="text-secondary-acbg-secondary-accent font-semibold text-base">
                       {dropoffLocation || "Chicago Downtown"}
                     </p>
-                    <p className="text-text-accent text-base">
-                      South Cicero Avenue, Chicago, IL, USA
-                    </p>
+                    
                   </div>
                 </div>
               </div>

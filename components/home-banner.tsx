@@ -123,13 +123,19 @@ const HomeBanner: React.FC = () => {
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
                     Duration
                   </label>
-                  <Select value={duration} onValueChange={setDuration}>
+                  {/* Duration */}
+                  <Select
+                    value={duration?.toString() || ""} // convert number to string for Select
+                    onValueChange={(val) => setDuration(Number(val))} // convert string back to number
+                  >
                     <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between">
                       <SelectValue placeholder="Select hours" />
                     </SelectTrigger>
                     <SelectContent>
                       {Array.from({ length: 10 }, (_, i) => (
-                        <SelectItem key={i + 1} value={`${i + 1} hour${i + 1 > 1 ? "s" : ""}`}>
+                        <SelectItem key={i + 1} value={`${i + 1}`}>
+                          {" "}
+                          {/* keep value as string */}
                           {i + 1} hour{i + 1 > 1 ? "s" : ""}
                         </SelectItem>
                       ))}
@@ -195,31 +201,27 @@ const HomeBanner: React.FC = () => {
               </div>
 
               {/* Duration */}
-              <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
-                <div className="flex items-end gap-2 w-full">
-                  <Clock className="w-8 h-8 text-text-accent" />
-                  <div className="flex items-end justify-between w-full">
-                    <div>
-                      <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                        Duration
-                      </label>
-                      <Select value={duration} onValueChange={setDuration}>
-                        <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between">
-                          <SelectValue placeholder="Select hours" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({ length: 10 }, (_, i) => (
-                            <SelectItem
-                              key={i + 1}
-                              value={`${i + 1} hour${i + 1 > 1 ? "s" : ""}`}
-                            >
-                              {i + 1} hour{i + 1 > 1 ? "s" : ""}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+              <div className="flex items-end gap-2 w-full border border-border-accent rounded-light px-3 py-2 bg-white">
+                <Clock className="w-8 h-8 text-text-accent" />
+                <div className="flex-1">
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Duration
+                  </label>
+                  <Select
+                    value={duration?.toString() || ""} // convert number to string for Select
+                    onValueChange={(val) => setDuration(Number(val))} // convert string back to number
+                  >
+                    <SelectTrigger className="w-full text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none justify-between">
+                      <SelectValue placeholder="Select hours" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Array.from({ length: 10 }, (_, i) => (
+                        <SelectItem key={i + 1} value={`${i + 1}`}>
+                          {i + 1} hour{i + 1 > 1 ? "s" : ""}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 

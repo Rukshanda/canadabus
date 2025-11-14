@@ -16,24 +16,34 @@ interface OrderPlacedSectionProps {
     bus_image: string;
     total: string;
   };
-
 }
 
-
 const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
-  if (!booking) return <p className="text-center py-10">Loading booking details...</p>;
+  if (!booking)
+    return <p className="text-center py-10">Loading booking details...</p>;
 
-console.log("Rendering OrderPlacedSection with booking:", booking);
+  console.log("Rendering OrderPlacedSection with booking:", booking);
+
   return (
     <div className="w-full flex flex-col items-center py-30 px-4 md:px-8">
+
       {/* Success Icon + User Name */}
       <div className="flex flex-col items-center gap-2">
         <div className="w-12 h-12 rounded-full bg-primary-accent flex items-center justify-center">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+          >
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <p className="text-gray-500 text-sm">Great choice, {booking.full_name}</p>
+        <p className="text-gray-500 text-sm">
+          Great choice, {booking.full_name}
+        </p>
       </div>
 
       {/* Heading */}
@@ -42,16 +52,30 @@ console.log("Rendering OrderPlacedSection with booking:", booking);
       </h1>
 
       <p className="text-gray-500 text-center mt-1 text-sm md:text-base">
-        We’ve sent a confirmation email to <span className="font-medium">{booking.email}</span>
+        We’ve sent a confirmation email to{" "}
+        <span className="font-medium">{booking.email}</span>
       </p>
 
-      {/* Main Wrapper */}
+      {/* Main Container */}
       <div className="w-full max-w-5xl mt-10 bg-white rounded-lg grid grid-cols-1 md:grid-cols-2 shadow-lg">
-        {/* Left Content */}
-        <div className="p-6 md:p-10">
+
+        {/* Image First on Mobile */}
+        <div className="order-1 md:order-2 w-full flex items-center justify-center bg-gray-50 p-6 md:p-10">
+          <Image
+            src={booking.bus_image}
+            alt="Vehicle"
+            width={420}
+            height={260}
+            className="w-full h-auto object-contain rounded-md"
+          />
+        </div>
+
+        {/* Content Second on Mobile */}
+        <div className="order-2 md:order-1 p-6 md:p-10">
           <h2 className="text-lg font-semibold">Your itinerary</h2>
           <p className="text-gray-500 text-sm mt-1">
-            Reservation Number: <span className="font-medium">{booking.id}</span>
+            Reservation Number:{" "}
+            <span className="font-medium">{booking.id}</span>
           </p>
 
           {/* Pickup */}
@@ -60,8 +84,12 @@ console.log("Rendering OrderPlacedSection with booking:", booking);
               <Plane width={20} height={20} />
               <p className="font-semibold">Pickup</p>
             </div>
-            <p className="text-secondary-accent mt-2 font-semibold">{booking.pickup_location}</p>
-            <p className="text-gray-500 text-sm">{booking.trip_date} at {booking.trip_time}</p>
+            <p className="text-secondary-accent mt-2 font-semibold">
+              {booking.pickup_location}
+            </p>
+            <p className="text-gray-500 text-sm">
+              {booking.trip_date} at {booking.trip_time}
+            </p>
           </div>
 
           {/* Dropoff */}
@@ -70,8 +98,12 @@ console.log("Rendering OrderPlacedSection with booking:", booking);
               <Plane width={20} height={20} />
               <p className="font-semibold">Dropoff</p>
             </div>
-            <p className="text-secondary-accent mt-2 font-semibold">{booking.dropoff_location}</p>
-            <p className="text-gray-500 text-sm">{booking.trip_date} at {booking.trip_time}</p>
+            <p className="text-secondary-accent mt-2 font-semibold">
+              {booking.dropoff_location}
+            </p>
+            <p className="text-gray-500 text-sm">
+              {booking.trip_date} at {booking.trip_time}
+            </p>
           </div>
 
           {/* Total Price */}
@@ -84,18 +116,8 @@ console.log("Rendering OrderPlacedSection with booking:", booking);
             View all details
           </button>
         </div>
-
-        {/* Right Image */}
-        <div className="w-full flex items-center justify-center bg-gray-50 p-6 md:p-10">
-          <Image
-            src={booking.bus_image}
-            alt="Vehicle"
-            width={420}
-            height={260}
-            className="w-full h-auto object-contain rounded-md"
-          />
-        </div>
       </div>
+
     </div>
   );
 };
