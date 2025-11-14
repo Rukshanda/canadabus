@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 
 interface GoogleAutocompleteProps {
@@ -17,15 +17,28 @@ export default function GoogleAutocomplete({
   className,
 }: GoogleAutocompleteProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    if (!(window as any).google?.maps?.places) return;
+    // Poll until Google Maps API is loaded
+    const interval = setInterval(() => {
+      if ((window as any).google?.maps?.places) {
+        setIsLoaded(true);
+        clearInterval(interval);
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded || !inputRef.current) return;
 
     const autocomplete = new (window as any).google.maps.places.Autocomplete(
       inputRef.current,
       {
         types: ["geocode"],
-        componentRestrictions: { country: "ca" }, // adjust as needed
+        componentRestrictions: { country: "ca" }, // adjust country
       }
     );
 
@@ -33,7 +46,7 @@ export default function GoogleAutocomplete({
       const place = autocomplete.getPlace();
       onChange(place?.formatted_address || "");
     });
-  }, []);
+  }, [isLoaded]);
 
   return (
     <Input

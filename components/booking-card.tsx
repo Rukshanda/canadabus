@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { Tag, Star, Users } from "lucide-react";
 import Image from "next/image";
@@ -28,13 +29,15 @@ const BookingCard = ({
   onSelect,
 }: BookingCardProps) => {
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [loading, setLoading] = useState(false); // loader state
   const setSelectedBus = useBookingStore((state) => state.setSelectedBus);
 
   const gratuity = price * 0.15;
   const gst = price * 0.05;
   const total = price + gratuity + gst;
 
-  const handleSelect = () => {
+  const handleSelect = async () => {
+    setLoading(true); // start loader
     setSelectedBus({
       id,
       image,
@@ -45,7 +48,14 @@ const BookingCard = ({
       reviews,
       features,
     });
-    if (onSelect) onSelect();
+
+    if (onSelect) {
+      // small delay so spinner is visible
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      onSelect(); // navigate to next page
+    }
+
+    setLoading(false); // stop loader (optional if navigation occurs immediately)
   };
 
   return (
@@ -61,7 +71,8 @@ const BookingCard = ({
 
         <div className="flex items-center gap-12 text-sm text-text-accent">
           <p className="flex items-center gap-1">
-            <Star size={14} className="text-secondary-accent" /> {rating} ({reviews} Reviews)
+            <Star size={14} className="text-secondary-accent" /> {rating} (
+            {reviews} Reviews)
           </p>
           <p className="flex items-center gap-1">
             <Users size={14} className="text-secondary-accent" /> {passengers}
@@ -94,7 +105,9 @@ const BookingCard = ({
               <p className="flex items-center gap-1 text-lg text-text-accent">
                 <Tag size={14} /> Price Breakdown
               </p>
-              <p className="font-semibold text-secondary-accent">${total.toFixed(0)}</p>
+              <p className="font-semibold text-secondary-accent">
+                ${total.toFixed(0)}
+              </p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Base Price</p>
@@ -113,9 +126,14 @@ const BookingCard = ({
 
         <button
           onClick={handleSelect}
-          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold  transition"
+          disabled={loading}
+          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold transition flex justify-center items-center gap-2"
         >
-          SELECT BUS
+          {loading ? (
+            <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          ) : (
+            "SELECT BUS"
+          )}
         </button>
       </div>
     </div>

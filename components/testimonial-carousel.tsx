@@ -36,6 +36,7 @@ const testimonials = [
   },
 ];
 
+
 export default function TestimonialCarousel() {
   return (
     <section className=" bg-white relative py-6 md:py-12">
