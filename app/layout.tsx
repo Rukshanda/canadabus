@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { ReactQueryProvider, ToastProvider } from "@/providers";
 import Footer from "@/components/footer-section";
 import Header from "@/components/header-section";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,11 +17,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ReactQueryProvider>
-          <Header/>
+          <Header />
           {children}
-          <Footer/>
+          <Footer />
           <ToastProvider />
         </ReactQueryProvider>
+
+        {/* Google Places Script */}
+        <Script
+          src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_API_KEY}&libraries=places`}
+          strategy="beforeInteractive"
+        />
       </body>
     </html>
   );

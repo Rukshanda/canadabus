@@ -2,48 +2,64 @@
 
 import { useState } from "react";
 import { Phone, MapPin, Mail, Send, User, Smartphone, FileText } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+
 import HeadingSection from "./heading-section";
 
+export const sendContact = async (payload: {
+  name: string;
+  phone: string;
+  email: string;
+  subject: string;
+  message: string;
+}) => {
+  const res = await fetch("/api/contact-form", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error || "Something went wrong");
+  }
+
+  return res.json(); // { success: true }
+};
+
+
 const ContactFormSection = () => {
-  const [name, setName] = useState("");
+ const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    const contactMutation = useMutation({
+    mutationFn: sendContact,
+  });
+
+const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    setError("");
-    setSuccess(false);
 
     try {
-      const res = await fetch("/api/contact-form", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, subject, message }),
+      const result = await contactMutation.mutateAsync({
+        name,
+        phone,
+        email,
+        subject,
+        message,
       });
 
-      const data = await res.json();
-
-      if (data.success) {
-        setSuccess(true);
+      if (result.success) {
         setName("");
         setPhone("");
         setEmail("");
         setSubject("");
         setMessage("");
-      } else {
-        setError(data.error || "Something went wrong");
       }
-    } catch (err: any) {
-      console.error(err);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -144,20 +160,23 @@ const ContactFormSection = () => {
               </div>
 
               {/* Error / Success Messages */}
-              {error && <p className="text-red-500 text-sm">{error}</p>}
-              {success && <p className="text-green-500 text-sm">Message sent successfully!</p>}
+              {contactMutation.error && <p className="text-red-500 text-sm">{contactMutation.error.message}</p>}
+              {contactMutation.isSuccess && <p className="text-green-500 text-sm">Message sent successfully!</p>}
 
               {/* Button (Centered) */}
               <div className="flex justify-center pt-2">
-                <button
+                              <button
                   type="submit"
-                  disabled={loading}
+                  disabled={contactMutation.isPending}
                   className={`bg-primary-accent hover:bg-primary-accent/90 text-black text-sm uppercase px-8 py-3 transition-all ${
-                    loading ? "opacity-60 cursor-not-allowed" : ""
+                    contactMutation.isPending
+                      ? "opacity-60 cursor-not-allowed"
+                      : ""
                   }`}
                 >
-                  {loading ? "Sending..." : "Send Message"}
+                  {contactMutation.isPending ? "Sending..." : "Send Message"}
                 </button>
+
               </div>
             </form>
           </div>

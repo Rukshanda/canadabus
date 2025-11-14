@@ -32,7 +32,7 @@ export async function POST(req: Request) {
         },
       ],
       mode: "payment",
-      success_url: `${process.env.FRONTEND_URL}/order-placed?session_id={CHECKOUT_SESSION_ID}`,
+success_url: `${process.env.FRONTEND_URL}/order-placed?bookingId=${booking_id}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.FRONTEND_URL}/booking/${booking_id}`,
       customer_email,
     });
@@ -44,22 +44,16 @@ export async function POST(req: Request) {
       RETURNING *;
     `;
 
-    return new Response(
-      JSON.stringify({ url: session.url, payment: result[0] }),
-      {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }
-    );
+    return new Response(JSON.stringify({ url: session.url, payment: result[0] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (error: any) {
     console.error(error);
-    return new Response(
-      JSON.stringify({ error: error.message }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      }
-    );
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 }
 

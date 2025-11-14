@@ -1,15 +1,15 @@
 "use client";
+
 import { useState } from "react";
 import { Tag, Star, Users } from "lucide-react";
 import Image from "next/image";
-import { useBookingStore } from "@/lib/store/useBookingStore";
+import { useBookingStore, busRates } from "@/lib/store/useBookingStore";
 
 interface BookingCardProps {
   id: number;
   image: string;
   title: string;
-  passengers: string;
-  price: number;
+  passengers: number;
   rating: number;
   reviews: number;
   features: string[];
@@ -21,31 +21,48 @@ const BookingCard = ({
   image,
   title,
   passengers,
-  price,
   rating,
   reviews,
   features,
   onSelect,
 }: BookingCardProps) => {
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const duration = useBookingStore((state) => state.duration);
   const setSelectedBus = useBookingStore((state) => state.setSelectedBus);
 
-  const gratuity = price * 0.15;
-  const gst = price * 0.05;
-  const total = price + gratuity + gst;
+  // Find the correct bus rate based on title + passengers
+  const rateEntry = busRates.find(
+    (b) => b.title === title && b.passengers === passengers
+  );
 
-  const handleSelect = () => {
+  const basePrice = (rateEntry?.hourlyRate || 0) * duration;
+  const gratuity = basePrice * 0.15;
+  const gst = basePrice * 0.05;
+  const total = basePrice + gratuity + gst;
+
+  const handleSelect = async () => {
+    setLoading(true);
+
+    // Update Zustand store
     setSelectedBus({
       id,
       image,
       title,
       passengers,
-      price,
       rating,
       reviews,
       features,
     });
-    if (onSelect) onSelect();
+
+    if (onSelect) {
+      // Optional delay for UX
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      onSelect();
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -64,7 +81,7 @@ const BookingCard = ({
             <Star size={14} className="text-secondary-accent" /> {rating} ({reviews} Reviews)
           </p>
           <p className="flex items-center gap-1">
-            <Users size={14} className="text-secondary-accent" /> {passengers}
+            <Users size={14} className="text-secondary-accent" /> {passengers} Passengers
           </p>
         </div>
 
@@ -94,28 +111,35 @@ const BookingCard = ({
               <p className="flex items-center gap-1 text-lg text-text-accent">
                 <Tag size={14} /> Price Breakdown
               </p>
-              <p className="font-semibold text-secondary-accent">${total.toFixed(0)}</p>
+              <p className="font-semibold text-secondary-accent">
+                ${total.toFixed(0)}
+              </p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Base Price</p>
-              <p>${price}</p>
+              <p>${basePrice.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Gratuity (15%)</p>
-              <p>${gratuity.toFixed(0)}</p>
+              <p>${gratuity.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>GST (5%)</p>
-              <p>${gst.toFixed(0)}</p>
+              <p>${gst.toFixed(2)}</p>
             </div>
           </div>
         )}
 
         <button
           onClick={handleSelect}
-          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold  transition"
+          disabled={loading}
+          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold transition flex justify-center items-center gap-2"
         >
-          SELECT BUS
+          {loading ? (
+            <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          ) : (
+            "SELECT BUS"
+          )}
         </button>
       </div>
     </div>
