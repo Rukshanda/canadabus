@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/api/portraits/**",
       },
+      {
+        protocol: "https",
+        hostname: "your-bus-image-domain.com", // add your bus image domain here
+        port: "",
+        pathname: "/**", // allow all paths
+      },
     ],
   },
 };
