@@ -4,10 +4,10 @@ import BookingForm from "@/components/booking-form";
 
 const BookingFOmrmPage = () => {
     return (
-        <div>
-            <StepBreadcrumb/>
+        <>
+        <StepBreadcrumb/>
         <BookingForm/>      
-        </div>
+        </>
     );
 }
 

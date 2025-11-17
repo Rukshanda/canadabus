@@ -1,53 +1,58 @@
 "use client";
-import { useRouter } from "next/navigation";
-import BookingCard from "./booking-card";
 
-const bookingData = [
-  { id: 1,
-    image: "/assets/home/car-1.png",
-    title: "Party Bus",
-    passengers: 35,
-    price: 600.00,
-    rating: 5,
-    reviews: 156,
-    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
-  },
-  { id: 2,
-    image: "/assets/home/car-2.png",
-    title: "Party Bus",
-    passengers: 25,
-    price: 450.00,
-    rating: 5,
-    reviews: 156,
-    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
-  },
-  { id: 3,
+import { useRouter } from 'next/navigation';
+import BookingCard from "./booking-card";
+import { BusType } from "@/lib/schemas/booking-schema";
+import { getBusRate } from '@/lib/constants/bus-rates';
+
+const bookingData: BusType[] = [
+  {
+    id: 3,
     image: "/assets/home/car-3.png",
     title: "Party Bus",
     passengers: 20,
-    price: 360.00,
     rating: 5,
     reviews: 156,
     features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: getBusRate("Party Bus", 20)?.hourlyRate ?? 0,
   },
-  { id: 5,
-    image: "/assets/home/car-1.png",
+  {
+    id: 2,
+    image: "/assets/home/car-2.png",
+    title: "Party Bus",
+    passengers: 25,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: getBusRate("Party Bus", 25)?.hourlyRate ?? 0,
+  },
+  {
+    id: 4,
+    image: "/assets/home/car-3.png",
     title: "Shuttle Bus",
     passengers: 30,
-    price: 288.75,
+    rating: 5,
+    reviews: 156,
+    features: ["Comfortable Seating", "Air Conditioning", "Professional Driver", "Safety Equipment"],
+    hourlyRate: getBusRate("Shuttle Bus", 30)?.hourlyRate ?? 0,
+  },
+  {
+    id: 1,
+    image: "/assets/home/car-1.png",
+    title: "Party Bus",
+    passengers: 35,
     rating: 5,
     reviews: 156,
     features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
-  }
+    hourlyRate: getBusRate("Party Bus", 35)?.hourlyRate ?? 0,
+  },
 ];
-
-  
 
 const BookingCardsSection = () => {
   const router = useRouter();
 
-  const handleSelectBus = (bus: any) => {
-    router.push(`/booking/${bus.id}/booking-form`);
+  const handleSelectBus = (bus: BusType) => {
+    router.push(`/booking-form`);
   };
 
   return (
@@ -64,4 +69,3 @@ const BookingCardsSection = () => {
 };
 
 export default BookingCardsSection;
-

@@ -5,10 +5,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import { useBookingStore } from "@/lib/store/useBookingStore";
-import { useMutation } from "@tanstack/react-query";
+import {
+  useSelectedBus,
+  usePickupLocation,
+  useDropoffLocation,
+  useDate,
+  useFullName,
+  useSetFullName,
+  useEmail,
+  useSetEmail,
+  usePhone,
+  useSetPhone,
+  useTripDate,
+  useSetTripDate,
+  useTripTime,
+  useSetTripTime,
+  useNotes,
+  useSetNotes
+} from "@/store/booking-store";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -29,104 +43,33 @@ import {
   Clock,
   Pencil,
   ChevronDown,
+  Loader,
 } from "lucide-react";
 import Image from "next/image";
-
-interface InputFieldProps {
-  icon: React.ElementType;
-  placeholder: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  type?: string;
-  readOnly?: boolean;
-}
-
-interface BookingPayload {
-  full_name: string;
-  email: string;
-  phone: string;
-  trip_date: string;
-  trip_time: string;
-  notes: string;
-  pickup_location: string;
-  dropoff_location: string;
-  duration: string | number;
-  bus_title: string;
-  bus_price: number;
-  bus_passengers: number;
-  bus_image: string;
-  total: number;
-}
-
-function InputField({
-  icon: Icon,
-  placeholder,
-  value,
-  onChange,
-  type = "text",
-  readOnly = false,
-}: InputFieldProps) {
-  return (
-    <div className="relative">
-      <Icon className="absolute left-3 top-4 h-4 w-4 text-form-icon-color" />
-      <Input
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        type={type}
-        readOnly={readOnly}
-        className="pl-9 h-12 bg-form-input-color border border-form-border-color text-base!"
-      />
-    </div>
-  );
-}
-
-const createBooking = async (payload: BookingPayload) => {
-  const res = await fetch("/api/booking-form", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await res.json();
-  if (!res.ok || !data.success) throw new Error(data.error || "Failed to create booking");
-
-  return data;
-};
-
-interface PaymentPayload {
-  booking_id: string;
-  amount: number;
-  customer_name: string;
-  customer_email: string;
-}
-
-const createPayment = async (payload: PaymentPayload) => {
-  const res = await fetch("/api/payment", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Payment failed");
-
-  return data;
-};
+import axiosInstance from "@/lib/axios/axiosInstance";
+import { loadStripe } from "@stripe/stripe-js";
 
 export default function BookingForm() {
   const [showRideDetails, setShowRideDetails] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [tripTime, setTripTime] = useState("");
-  const [tripDate, setTripDate] = useState("");
-  const [additionalInfo, setAdditionalInfo] = useState(false);
-  const [notes, setNotes] = useState("");
+  // Individual selectors for better performance
+  const fullName = useFullName();
+  const setFullName = useSetFullName();
+  const email = useEmail();
+  const setEmail = useSetEmail();
+  const phone = usePhone();
+  const setPhone = useSetPhone();
+  const tripDate = useTripDate();
+  const setTripDate = useSetTripDate();
+  const tripTime = useTripTime();
+  const setTripTime = useSetTripTime();
+  const notes = useNotes();
+  const setNotes = useSetNotes();
 
-  const { selectedBus, pickupLocation, dropoffLocation, duration, date } = useBookingStore();
+  const selectedBus = useSelectedBus();
+  const pickupLocation = usePickupLocation();
+  const dropoffLocation = useDropoffLocation();
+  const date = useDate();
 
   if (!selectedBus) {
     return <p className="text-center py-10">No bus selected. Please go back and select one.</p>;
@@ -136,72 +79,53 @@ export default function BookingForm() {
   const gst = selectedBus.price * 0.05;
   const total = selectedBus.price + gratuity + gst;
 
-  const bookingMutation = useMutation({
-    mutationFn: createBooking,
-    onError: (error: any) => {
-      console.error("Booking error:", error);
-      alert(error.message || "Failed to create booking");
-    },
-  });
-
-  const paymentMutation = useMutation({
-    mutationFn: createPayment,
-    onError: (error: any) => {
-      console.error("Payment error:", error);
-      alert(error.message || "Payment failed");
-    },
-  });
-  // handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const payload: BookingPayload = {
-      full_name: fullName,
-      email,
-      phone,
-      trip_date: tripDate,
-      trip_time: tripTime,
-      notes,
-      pickup_location: pickupLocation,
-      dropoff_location: dropoffLocation,
-      duration,
-      bus_title: selectedBus.title,
-      bus_price: selectedBus.price,
-      bus_passengers: selectedBus.passengers,
-      bus_image: selectedBus.image,
-      total,
-    };
-
+    setLoading(true);
     try {
-      // 1️⃣ create booking
-      const bookingData = await bookingMutation.mutateAsync(payload);
-
-      const bookingId = bookingData?.booking?.id;
-      if (!bookingId) throw new Error("No booking ID returned");
-
-      // 2️⃣ create payment
-      const paymentData = await paymentMutation.mutateAsync({
-        booking_id: bookingId,
-        amount: Math.round(total * 100),
-        customer_name: fullName,
-        customer_email: email,
+      // Create booking in DB with pending status
+      const { data: bookingResponse } = await axiosInstance.post("/bookings", {
+        action: "create",
+        bookingData: {
+          pickup_location: pickupLocation,
+          dropoff_location: dropoffLocation,
+          date,
+          trip_date: tripDate,
+          trip_time: tripTime,
+          full_name: fullName,
+          email,
+          phone_number: phone,
+          notes,
+          selectedBus: {
+            name: selectedBus.title,
+            price: selectedBus.price,
+          },
+        },
       });
 
-      // 3️⃣ redirect
-      if (paymentData?.url) {
-        window.location.href = paymentData.url;
+      const bookingId = bookingResponse.booking.reservation_number;
+      const { data: sessionData } = await axiosInstance.post("/checkout", {
+        bookingId,
+        amount: Math.round(total * 100),
+      });
+      console.log("strip darata", sessionData)
+      if (sessionData.url) {
+        window.location.href = sessionData.url;
       } else {
-        alert("Payment URL missing");
+        alert("Failed to create Stripe session");
       }
     } catch (err: any) {
       console.error(err);
       alert(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
+
   return (
     <section className="flex justify-center items-center">
-      {/* ---------- DESKTOP VERSION (unchanged) ---------- */}
+      {/* ---------- DESKTOP VERSION ---------- */}
       <div className="hidden md:grid grid-cols-1 lg:grid-cols-3 gap-8 w-full container py-20 font-barlow-condensed  px-4 md:px-20">
         {/* LEFT COLUMN */}
         <div className="space-y-6">
@@ -227,7 +151,6 @@ export default function BookingForm() {
                     <p className="text-secondary-accent font-semibold text-base">
                       {pickupLocation || "Chicago O'Hare International Airport"}
                     </p>
-                   
                   </div>
                 </div>
 
@@ -243,7 +166,6 @@ export default function BookingForm() {
                     <p className="text-secondary-acbg-secondary-accent font-semibold text-base">
                       {dropoffLocation || "Chicago Downtown"}
                     </p>
-                    
                   </div>
                 </div>
               </div>
@@ -372,13 +294,13 @@ export default function BookingForm() {
             <h3 className="font-semibold text-base text-secondary-accent">Passenger Details</h3>
 
             <form className="grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={handleSubmit}>
-              <InputField
+              <Input
                 icon={User}
                 placeholder="Full Name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
               />
-              <InputField
+              <Input
                 icon={Mail}
                 placeholder="Email Address"
                 value={email}
@@ -396,7 +318,7 @@ export default function BookingForm() {
                 />
               </div>
 
-              <InputField
+              <Input
                 icon={Calendar}
                 placeholder="Trip Date"
                 type="date"
@@ -414,17 +336,6 @@ export default function BookingForm() {
                   step={60} // minute increments (Canada)
                 />
               </div>
-
-              <div className="md:col-span-2 flex items-center gap-2">
-                <Checkbox
-                  id="additional"
-                  checked={additionalInfo}
-                  onCheckedChange={(checked) => setAdditionalInfo(Boolean(checked))}
-                />
-                <Label htmlFor="additional" className="text-base">
-                  Additional Information
-                </Label>
-              </div>
               <div className="md:col-span-2 text-base">
                 <Textarea
                   placeholder="Additional Notes"
@@ -437,12 +348,14 @@ export default function BookingForm() {
               <div className="md:col-span-2 text-right">
                 <Button
                   type="submit"
-                  className="bg-secondary-accent text-white hover:bg-gray-800 px-8 py-6 rounded-lg"
-                  disabled={bookingMutation.isPending || paymentMutation.isPending}
+                  disabled={loading} // disable while loading
+                  className="bg-secondary-accent text-white hover:bg-gray-800 px-8 py-6 rounded-lg flex justify-center items-center gap-2"
                 >
-                  {bookingMutation.isPending || paymentMutation.isPending
-                    ? "Submitting..."
-                    : "CONTINUE TO PAYMENT"}
+                  {loading ? (
+                    <Loader className="animate-spin w-5 h-5" />
+                  ) : (
+                    "CONTINUE TO PAYMENT"
+                  )}
                 </Button>
               </div>
             </form>
@@ -450,7 +363,7 @@ export default function BookingForm() {
         </Card>
       </div>
 
-      {/* ---------- MOBILE VERSION (new) ---------- */}
+      {/* ---------- MOBILE VERSION ---------- */}
       <div className="md:hidden w-full container py-10 px-4 font-barlow-condensed space-y-6">
         <Button
           variant="outline"
@@ -502,13 +415,13 @@ export default function BookingForm() {
             </h3>
 
             <form className="grid grid-cols-1 gap-4" onSubmit={handleSubmit}>
-              <InputField
+              <Input
                 icon={User}
                 placeholder="Full Name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
               />
-              <InputField
+              <Input
                 icon={Mail}
                 placeholder="Email Address"
                 value={email}
@@ -526,14 +439,14 @@ export default function BookingForm() {
                 />
               </div>
 
-              <InputField
+              <Input
                 icon={Calendar}
                 placeholder="Trip Date"
                 type="date"
                 value={tripDate}
                 onChange={(e) => setTripDate(e.target.value)}
               />
-              <InputField
+              <Input
                 icon={Clock}
                 placeholder="Trip Time"
                 type="time"
@@ -546,22 +459,16 @@ export default function BookingForm() {
                 onChange={(e) => setNotes(e.target.value)}
                 className="mt-1 min-h-[100px]"
               />
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="additionalMobile"
-                  checked={additionalInfo}
-                  onCheckedChange={(checked) => setAdditionalInfo(Boolean(checked))}
-                />
-                <Label htmlFor="additionalMobile">Additional Information</Label>
-              </div>
               <Button
                 type="submit"
-                className="bg-secondary-accent text-white hover:bg-gray-800 px-8 py-6 rounded-lg"
-                disabled={bookingMutation.isPending || paymentMutation.isPending}
+                disabled={loading} // disable while loading
+                className="bg-secondary-accent text-white hover:bg-gray-800 px-8 py-6 rounded-lg flex justify-center items-center gap-2"
               >
-                {bookingMutation.isPending || paymentMutation.isPending
-                  ? "Submitting..."
-                  : "CONTINUE TO PAYMENT"}
+                {loading ? (
+                  <Loader className="animate-spin w-5 h-5" />
+                ) : (
+                  "CONTINUE TO PAYMENT"
+                )}
               </Button>
             </form>
           </CardContent>
