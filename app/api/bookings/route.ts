@@ -1,0 +1,65 @@
+import { NextRequest, NextResponse } from "next/server";
+import { db } from "@/db/client";
+import { bookings } from "@/db/schema/bookings";
+import { BookingEmailService } from "@/lib/email/bookingEmailService";
+import { eq } from "drizzle-orm";
+
+export async function POST(req: NextRequest) {
+  try {
+    const { action, bookingData, reservationNumber, paymentStatus } = await req.json();
+
+    if (action === "create") {
+      const reservation = `ALP-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
+      const sanitizedBookingData = {
+        ...bookingData,
+        duration: Number(bookingData.duration),
+        selected_vehicle_price: bookingData.selectedBus?.price ?? 0,
+        selected_vehicle_name: bookingData.selectedBus?.name ?? "",
+      };
+
+      const [createdBooking] = await db.insert(bookings).values({
+        ...sanitizedBookingData,
+        reservation_number: reservation,
+        booking_confirmed: "pending",
+      }).returning();
+
+      return NextResponse.json({
+        message: "Booking created. Awaiting payment",
+        booking: createdBooking,
+      });
+    }
+
+    if (action === "confirm-payment") {
+      if (paymentStatus !== "success") {
+        return NextResponse.json({ message: "Payment failed. No email sent." });
+      }
+
+      const [updatedBooking] = await db.update(bookings)
+        .set({ booking_confirmed: "confirmed" })
+        .where(eq(bookings.reservation_number, reservationNumber))
+        .returning();
+
+      if (!updatedBooking) {
+        return NextResponse.json({ message: "Booking not found" }, { status: 404 });
+      }
+
+      await BookingEmailService.sendBookingEmail({
+        fullName: updatedBooking.full_name!,
+        email: updatedBooking.email!,
+        reservationNumber: updatedBooking.reservation_number!,
+        bookingData: updatedBooking,
+      });
+
+      return NextResponse.json({
+        message: "Payment confirmed and emails sent",
+        booking: updatedBooking,
+      });
+    }
+
+    return NextResponse.json({ message: "Invalid action" }, { status: 400 });
+  } catch (err) {
+    console.error("Booking API error:", err);
+    return NextResponse.json({ message: "Server error" }, { status: 500 });
+  }
+}

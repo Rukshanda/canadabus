@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Tag, Star, Users } from "lucide-react";
+import { Tag, Star, Users, Loader } from 'lucide-react';
 import Image from "next/image";
-import { useBookingStore, busRates } from "@/lib/store/useBookingStore";
+import { useBookingStore } from "@/store/booking-store";
+import { calculatePrice, PriceBreakdown } from "@/lib/utils/price-calculator";
 
 interface BookingCardProps {
   id: number;
@@ -13,6 +14,7 @@ interface BookingCardProps {
   rating: number;
   reviews: number;
   features: string[];
+  hourlyRate: number;               // ✅ FIX: required for pricing + store
   onSelect?: () => void;
 }
 
@@ -24,28 +26,24 @@ const BookingCard = ({
   rating,
   reviews,
   features,
+  hourlyRate,
   onSelect,
 }: BookingCardProps) => {
+
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Store state
   const duration = useBookingStore((state) => state.duration);
   const setSelectedBus = useBookingStore((state) => state.setSelectedBus);
 
-  // Find the correct bus rate based on title + passengers
-  const rateEntry = busRates.find(
-    (b) => b.title === title && b.passengers === passengers
-  );
-
-  const basePrice = (rateEntry?.hourlyRate || 0) * duration;
-  const gratuity = basePrice * 0.15;
-  const gst = basePrice * 0.05;
-  const total = basePrice + gratuity + gst;
+  // Pricing
+  const pricing: PriceBreakdown = calculatePrice(hourlyRate, duration);
 
   const handleSelect = async () => {
     setLoading(true);
 
-    // Update Zustand store
+    // Save selected bus (with hourlyRate)
     setSelectedBus({
       id,
       image,
@@ -54,10 +52,10 @@ const BookingCard = ({
       rating,
       reviews,
       features,
+      hourlyRate,
     });
 
     if (onSelect) {
-      // Optional delay for UX
       await new Promise((resolve) => setTimeout(resolve, 500));
       onSelect();
     }
@@ -67,8 +65,9 @@ const BookingCard = ({
 
   return (
     <div className="border rounded-light overflow-hidden shadow-sm bg-white hover:shadow-custom transition-all duration-300 font-barlow">
+
       <div className="relative w-full h-56 md:h-60">
-        <Image src={image} alt={title} fill className="object-contain" />
+        <Image src={image || "/placeholder.svg"} alt={title} fill className="object-contain" />
       </div>
 
       <div className="p-5 space-y-4">
@@ -93,6 +92,7 @@ const BookingCard = ({
           ))}
         </ul>
 
+        {/* Price Breakdown Toggle */}
         <button
           onClick={() => setShowBreakdown(!showBreakdown)}
           className="flex items-center text-sm mt-3 border w-full justify-between px-4 py-4 rounded-light bg-[#DDDDDD] transition"
@@ -101,10 +101,11 @@ const BookingCard = ({
             <Tag size={14} className="text-secondary-accent" /> Price Breakdown
           </div>
           <p className="text-secondary-accent font-barlow-condensed text-lg font-semibold">
-            ${total.toFixed(0)}
+            ${pricing.total.toFixed(0)}
           </p>
         </button>
 
+        {/* Price Breakdown Details */}
         {showBreakdown && (
           <div className="border rounded-light p-4 mt-3 bg-input-background font-barlow-condensed text-lg">
             <div className="flex justify-between font-medium mb-2">
@@ -112,31 +113,33 @@ const BookingCard = ({
                 <Tag size={14} /> Price Breakdown
               </p>
               <p className="font-semibold text-secondary-accent">
-                ${total.toFixed(0)}
+                ${pricing.total.toFixed(0)}
               </p>
             </div>
+
             <div className="flex justify-between text-base text-text-accent">
               <p>Base Price</p>
-              <p>${basePrice.toFixed(2)}</p>
+              <p>${pricing.basePrice.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>Gratuity (15%)</p>
-              <p>${gratuity.toFixed(2)}</p>
+              <p>${pricing.gratuity.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-base text-text-accent">
               <p>GST (5%)</p>
-              <p>${gst.toFixed(2)}</p>
+              <p>${pricing.gst.toFixed(2)}</p>
             </div>
           </div>
         )}
 
+        {/* Select Bus Button */}
         <button
           onClick={handleSelect}
           disabled={loading}
-          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl px-4 py-4 rounded-light font-semibold transition flex justify-center items-center gap-2"
+          className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-2xl p-4 rounded-light font-semibold transition flex justify-center items-center gap-2 disabled:opacity-70"
         >
           {loading ? (
-            <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            <Loader className="h-6 w-6 animate-spin" />
           ) : (
             "SELECT BUS"
           )}
