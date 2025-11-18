@@ -2,10 +2,14 @@
 
 import { Plane } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 interface OrderPlacedSectionProps {
   booking: {
+    selected_vehicle_price: string;
+    reservation_number: string;
+    selected_vehicle_image: string;
     id: string;
     full_name: string;
     email: string;
@@ -19,6 +23,7 @@ interface OrderPlacedSectionProps {
 }
 
 const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
+  const router = useRouter(); 
   if (!booking)
     return <p className="text-center py-10">Loading booking details...</p>;
 
@@ -62,7 +67,7 @@ const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
         {/* Image First on Mobile */}
         <div className="order-1 md:order-2 w-full flex items-center justify-center bg-gray-50 p-6 md:p-10">
           <Image
-            src={booking.bus_image}
+            src={booking.selected_vehicle_image || ""}
             alt="Vehicle"
             width={420}
             height={260}
@@ -75,7 +80,7 @@ const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
           <h2 className="text-lg font-semibold">Your itinerary</h2>
           <p className="text-gray-500 text-sm mt-1">
             Reservation Number:{" "}
-            <span className="font-medium">{booking.id}</span>
+            <span className="font-medium">{booking.reservation_number}</span>
           </p>
 
           {/* Pickup */}
@@ -109,10 +114,12 @@ const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
           {/* Total Price */}
           <div className="mt-8">
             <p className="text-gray-500 text-sm">Total Price</p>
-            <p className="text-lg font-semibold">${booking.total}</p>
+            <p className="text-lg font-semibold">${booking.selected_vehicle_price}</p>
           </div>
 
-          <button className="mt-6 w-full md:w-auto bg-black text-white px-6 py-3 rounded-md font-medium">
+          <button onClick={() => {
+            router.push(`/order/${booking.reservation_number}`);
+          }} className="mt-6 w-full md:w-auto bg-black text-white px-6 py-3 rounded-md font-medium cursor-pointer">
             View all details
           </button>
         </div>

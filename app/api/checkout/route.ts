@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       mode: "payment",
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/order-placed?bookingId=${bookingId}`,
+      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/order-placed?reservation_number=${bookingId}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/cancel`,
     });
 
