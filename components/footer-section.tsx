@@ -103,81 +103,6 @@ export default function Footer() {
                 </ul>
               </div>
 
-              {/* Center-Right Column: Services */}
-              {/* <div className="flex-1 min-w-[180px]">
-                <div className="font-medium text-primary-accent mb-2 uppercase text-2xl font-barlow-condensed pb-1">
-                  Services
-                </div>
-                <ul className="space-y-2">
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Weddings
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Corporate Events
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Airport Transfers
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Proms & Graduations
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Nights Out
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#"
-                      className="hover:text-primary-accent flex items-center gap-2 text-extra-normal font-plus-jakarta-sans font-normal"
-                    >
-                      <span className="text-primary-accent font-plus-jakarta-sans text-base">
-                        &rarr;
-                      </span>{" "}
-                      Special Events
-                    </a>
-                  </li>
-                </ul>
-              </div> */}
-
               {/* Right Column: Contact */}
               <div className="flex-1 min-w-[220px]">
                 <div className="flex flex-col gap-6">
@@ -217,9 +142,21 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-black py-4 text-xs px-9 md:px-36 text-gray-200 text-left">
-        © All Rights Reserved – 2025
+      <div className="bg-black py-4 px-9 md:px-36 text-gray-200 text-xs flex justify-between items-center">
+        <div>© All Rights Reserved – 2025</div>
+        <div>
+          Developed by{" "}
+          <a
+            href="https://www.thedevsquare.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-primary-accent"
+          >
+            The Dev Square
+          </a>
+        </div>
       </div>
+
     </footer>
   );
 }
