@@ -15,26 +15,23 @@ import HeadingSection from "./heading-section";
 
 const testimonials = [
   {
-    text: "Absolutely delightful! The sushi here is always fresh and beautifully presented, with a fantastic variety of rolls and sashimi to choose from. The atmosphere is warm and inviting.",
-    name: "STEFANIE RASHFORD",
-    image: "/assets/home/client.jpg",
+    text: "Absolutely brilliant service! The driver was punctual, the car spotless, and the journey was smooth. Pricing was transparent and overall experience fantastic.",
+    name: "Olivia",
+    image: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=faces&fit=crop&w=80&h=80",
   },
   {
-    text: "An amazing experience every time. The staff is so attentive, and the dishes are prepared to perfection. Highly recommended for sushi lovers!",
-    name: "MICHELLE KELLER",
-    image: "/assets/home/client.jpg",
+    text: "This place consistently impresses. Fresh ingredients, beautiful presentation, and a calm, enjoyable atmosphere. A true gem that always exceeds expectations.",
+    name: "Scott",
+    image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?crop=faces&fit=crop&w=80&h=80",
   },
+
   {
-    text: "This place never disappoints. Fresh ingredients, beautiful presentation, and such a relaxing vibe. A true gem!",
-    name: "OLIVIA SCOTT",
-    image: "/assets/home/client.jpg",
-  },
-  {
-    text: "The best sushi I've ever had! Everything from taste to service was top-notch.",
-    name: "SOPHIA BENNETT",
-    image: "/assets/home/client.jpg",
+    text: "The best sushi I have ever had! Taste, service, and presentation were all top-notch. Every visit feels special, making it a must-visit for food lovers.",
+    name: "Sophia Bennett",
+    image: "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?crop=faces&fit=crop&w=80&h=80",
   },
 ];
+
 
 
 export default function TestimonialCarousel() {

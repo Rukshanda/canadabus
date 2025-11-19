@@ -11,9 +11,15 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "your-bus-image-domain.com", // add your bus image domain here
+        hostname: "your-bus-image-domain.com",
         port: "",
-        pathname: "/**", // allow all paths
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        port: "",
+        pathname: "/**",
       },
     ],
   },
