@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { useRouter } from 'next/navigation';
-import { MapPin, Clock } from 'lucide-react';
+import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { MapPin, Clock } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -12,43 +12,37 @@ import {
 } from "@/components/ui/select";
 import Script from "next/script";
 import GoogleAutocomplete from "./google-autocomplete";
-import { useBookingFormHandler } from "@/hooks/useBookingForm";
+import { useBookingStep1 } from "@/store/booking-store";
 
 const HomeBanner: React.FC = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const {
     pickupLocation,
-    dropoffLocation,
-    duration,
     setPickupLocation,
+    dropoffLocation,
     setDropoffLocation,
+    duration,
     setDuration,
-    validateForm,
-  } = useBookingFormHandler();
+  } = useBookingStep1();
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
+  // ----------------------
+  // Handle Booking
+  // ----------------------
   const handleBookNow = () => {
-    const validation = validateForm();
-
-    if (!validation.isValid) {
-      setErrors(validation.errors);
+    if (!pickupLocation || !dropoffLocation || !duration) {
+      alert("Please fill in all fields");
       return;
     }
-
-    setErrors({});
     setLoading(true);
     setTimeout(() => {
+      setLoading(false);
       router.push("/select-bus");
     }, 500);
   };
 
   // Memoize hour options
-  const hourOptions = useMemo(
-    () => Array.from({ length: 10 }, (_, i) => i + 1),
-    []
-  );
+  const hourOptions = useMemo(() => Array.from({ length: 10 }, (_, i) => i + 1), []);
 
   return (
     <>
@@ -82,7 +76,7 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* === Booking Bar (Desktop) === */}
-          <div className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4 shadow-lg">
+          <div className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4">
             {/* Pickup */}
             <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
               <div className="flex items-end gap-2 w-full">
@@ -96,12 +90,8 @@ const HomeBanner: React.FC = () => {
                       value={pickupLocation}
                       onChange={setPickupLocation}
                       placeholder="Enter Location"
-                      onError={() => setErrors((prev) => ({ ...prev, pickupLocation: "" }))}
                       className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
                     />
-                    {errors.pickupLocation && (
-                      <p className="text-red-500 text-xs mt-1">{errors.pickupLocation}</p>
-                    )}
                   </div>
                 </div>
               </div>
@@ -120,18 +110,14 @@ const HomeBanner: React.FC = () => {
                       value={dropoffLocation}
                       onChange={setDropoffLocation}
                       placeholder="Enter Location"
-                      onError={() => setErrors((prev) => ({ ...prev, dropoffLocation: "" }))}
                       className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
                     />
-                    {errors.dropoffLocation && (
-                      <p className="text-red-500 text-xs mt-1">{errors.dropoffLocation}</p>
-                    )}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Duration */}
+            {/* Duration - Desktop */}
             <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
               <div className="flex items-end gap-2 w-full">
                 <Clock className="w-8 h-8 text-text-accent" />
@@ -140,7 +126,7 @@ const HomeBanner: React.FC = () => {
                     Duration
                   </label>
                   <Select
-                    value={duration?.toString() || ""}
+                    value={duration?.toString()}
                     onValueChange={(val) => setDuration(Number(val))}
                   >
                     <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between">
@@ -154,9 +140,6 @@ const HomeBanner: React.FC = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                  {errors.duration && (
-                    <p className="text-red-500 text-xs mt-1">{errors.duration}</p>
-                  )}
                 </div>
               </div>
             </div>
@@ -188,12 +171,8 @@ const HomeBanner: React.FC = () => {
                         value={pickupLocation}
                         onChange={setPickupLocation}
                         placeholder="Enter Location"
-                        onError={() => setErrors((prev) => ({ ...prev, pickupLocation: "" }))}
                         className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
                       />
-                      {errors.pickupLocation && (
-                        <p className="text-red-500 text-xs mt-1">{errors.pickupLocation}</p>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -212,12 +191,8 @@ const HomeBanner: React.FC = () => {
                         value={dropoffLocation}
                         onChange={setDropoffLocation}
                         placeholder="Enter Location"
-                        onError={() => setErrors((prev) => ({ ...prev, dropoffLocation: "" }))}
                         className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
                       />
-                      {errors.dropoffLocation && (
-                        <p className="text-red-500 text-xs mt-1">{errors.dropoffLocation}</p>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -245,9 +220,6 @@ const HomeBanner: React.FC = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                  {errors.duration && (
-                    <p className="text-red-500 text-xs mt-1">{errors.duration}</p>
-                  )}
                 </div>
               </div>
 

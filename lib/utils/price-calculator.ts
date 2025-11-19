@@ -5,6 +5,9 @@ export interface PriceBreakdown {
   total: number;
 }
 
+/**
+ * Calculate bus price with optional gratuity and GST rates.
+ */
 export function calculatePrice(
   hourlyRate: number,
   duration: number,
