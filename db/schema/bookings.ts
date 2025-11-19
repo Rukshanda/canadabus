@@ -8,6 +8,7 @@ export const bookings = pgTable("bookings_canda_bus", {
   date: text("date").notNull(),
   selected_vehicle_name: text("selected_vehicle_name"),
   selected_vehicle_price: numeric("selected_vehicle_price"),
+  selected_vehicle_image: text("selected_vehicle_image"),
   full_name: text("full_name"),
   email: text("email"),
   phone_number: text("phone_number"),
@@ -15,6 +16,7 @@ export const bookings = pgTable("bookings_canda_bus", {
   trip_time: text("trip_time"),
   notes: text("notes"),
   reservation_number: text("reservation_number").notNull(),
-  booking_confirmed: text("booking_confirmed").default("pending"), // pending / confirmed
+  booking_confirmed: text("booking_confirmed").default("pending"),
+  payment_status: text("payment_status").default("pending"),
   created_at: timestamp("created_at").defaultNow(),
 });

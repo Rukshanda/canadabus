@@ -42,6 +42,8 @@ interface BookingState extends FormState, BusSelectionState, PassengerState {
   clearPassengerDetails: () => void;
   resetForm: () => void;
   resetBooking: () => void;
+  paymentConfirmed: boolean;
+  setPaymentConfirmed: (confirmed: boolean) => void;
 }
 
 // INITIAL STATE
@@ -72,7 +74,9 @@ export const useBookingStore = create<BookingState>()(
       ...INITIAL_FORM_STATE,
       ...INITIAL_BUS_STATE,
       ...INITIAL_PASSENGER_STATE,
-
+      paymentConfirmed: false,
+      setPaymentConfirmed: (confirmed) => set({ paymentConfirmed: confirmed }),
+      
       setPickupLocation: (location) => set({ pickupLocation: location }),
       setDropoffLocation: (location) => set({ dropoffLocation: location }),
       setDuration: (duration) => set({ duration }),
@@ -144,6 +148,8 @@ export const useSetNotes = () => useBookingStore((state) => state.setNotes);
 
 export const useClearPassengerDetails = () => useBookingStore((state) => state.clearPassengerDetails);
 export const useResetBooking = () => useBookingStore((state) => state.resetBooking);
+export const usePaymentConfirmed = () => useBookingStore((state) => state.paymentConfirmed);
+export const useSetPaymentConfirmed = () => useBookingStore((state) => state.setPaymentConfirmed);
 
 // COMPLETE BOOKING SELECTOR (use with caution - only where needed)
 export const useCompleteBooking = () => 

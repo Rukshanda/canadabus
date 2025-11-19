@@ -9,13 +9,14 @@ export async function POST(req: NextRequest) {
     const { action, bookingData, reservationNumber, paymentStatus } = await req.json();
 
     if (action === "create") {
-      const reservation = `ALP-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const reservation = `${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
       const sanitizedBookingData = {
         ...bookingData,
         duration: Number(bookingData.duration),
         selected_vehicle_price: bookingData.selectedBus?.price ?? 0,
         selected_vehicle_name: bookingData.selectedBus?.name ?? "",
+        selected_vehicle_image: bookingData.selectedBus?.image ?? "",
       };
 
       const [createdBooking] = await db.insert(bookings).values({
@@ -36,7 +37,10 @@ export async function POST(req: NextRequest) {
       }
 
       const [updatedBooking] = await db.update(bookings)
-        .set({ booking_confirmed: "confirmed" })
+      .set({ 
+        booking_confirmed: "confirmed",
+        payment_status: "success", // <-- Update payment status here
+      })
         .where(eq(bookings.reservation_number, reservationNumber))
         .returning();
 

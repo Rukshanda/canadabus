@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import axiosInstance from "@/lib/axios/axiosInstance";
-import { loadStripe } from "@stripe/stripe-js";
+
 
 export default function BookingForm() {
   const [showRideDetails, setShowRideDetails] = useState(false);
@@ -74,7 +74,7 @@ export default function BookingForm() {
   if (!selectedBus) {
     return <p className="text-center py-10">No bus selected. Please go back and select one.</p>;
   }
-
+  console.log("Selected Bus:", selectedBus);
   const gratuity = selectedBus.price * 0.15;
   const gst = selectedBus.price * 0.05;
   const total = selectedBus.price + gratuity + gst;
@@ -97,6 +97,7 @@ export default function BookingForm() {
           phone_number: phone,
           notes,
           selectedBus: {
+            image: selectedBus.image,
             name: selectedBus.title,
             price: selectedBus.price,
           },
@@ -108,7 +109,6 @@ export default function BookingForm() {
         bookingId,
         amount: Math.round(total * 100),
       });
-      console.log("strip darata", sessionData)
       if (sessionData.url) {
         window.location.href = sessionData.url;
       } else {
