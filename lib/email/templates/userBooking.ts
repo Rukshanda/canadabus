@@ -43,7 +43,7 @@ export const userBookingTemplate = (
               <!-- Reservation Number Highlight -->
               <div style="background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding: 20px; border-radius: 6px; text-align: center; margin-bottom: 30px;">
                 <p style="margin: 0 0 8px 0; color: #ffffff; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">Reservation Number</p>
-                <p style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: 2px;">${reservationNumber}</p>
+                <p style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: 2px;">${reservationNumber || bookingData.reservation_number || "-"}</p>
               </div>
 
               <!-- Booking Details -->
@@ -55,7 +55,7 @@ export const userBookingTemplate = (
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
                         <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Pickup Location:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.pickupLocation || "-"}</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.pickup_location || bookingData.pickupLocation || "-"}</td>
                       </tr>
                     </table>
                   </td>
@@ -65,7 +65,7 @@ export const userBookingTemplate = (
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
                         <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Dropoff Location:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.dropoffLocation || "-"}</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.dropoff_location || bookingData.dropoffLocation || "-"}</td>
                       </tr>
                     </table>
                   </td>
@@ -74,8 +74,8 @@ export const userBookingTemplate = (
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Date:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.date || "-"}</td>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Trip Date:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.trip_date || bookingData.date || "-"}</td>
                       </tr>
                     </table>
                   </td>
@@ -84,8 +84,8 @@ export const userBookingTemplate = (
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Time:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.time || "-"}</td>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Trip Time:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.trip_time || bookingData.time || "-"}</td>
                       </tr>
                     </table>
                   </td>
@@ -95,7 +95,7 @@ export const userBookingTemplate = (
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
                         <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Vehicle:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selected_vehicle_name || bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
                       </tr>
                     </table>
                   </td>
@@ -104,35 +104,13 @@ export const userBookingTemplate = (
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Passengers:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.passengers || 0}</td>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Duration:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.duration || 1} ${Number(bookingData.duration) === 1 ? 'hour' : 'hours'}</td>
                       </tr>
                     </table>
                   </td>
                 </tr>
-                <tr>
-                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
-                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
-                      <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Luggage:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.luggage || 0}</td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-                ${bookingData.flightNumber ? `
-                <tr>
-                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
-                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
-                      <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Flight Number:</td>
-                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.flightNumber}</td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-                ` : ''}
-                ${bookingData.notes ? `
+                ${(bookingData.notes && bookingData.notes !== "") ? `
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
@@ -149,7 +127,7 @@ export const userBookingTemplate = (
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
                         <td style="color: #1a1a1a; font-size: 18px; font-weight: 700; width: 40%;">Total Price:</td>
-                        <td style="color: #ff6b35; font-size: 24px; font-weight: 700; text-align: right;">$${bookingData.total_price || 0}</td>
+                        <td style="color: #ff6b35; font-size: 24px; font-weight: 700; text-align: right;">$${bookingData.selected_vehicle_price || bookingData.total_price || bookingData.price || 0}</td>
                       </tr>
                     </table>
                   </td>
