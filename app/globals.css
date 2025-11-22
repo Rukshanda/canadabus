@@ -247,6 +247,12 @@
 
 
 /* global.css or module CSS */
+.react-phone-number-input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 .react-phone-number-input input {
   border: none !important;
   outline: none !important;
@@ -254,6 +260,23 @@
 }
 
 .react-phone-number-input input:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.react-phone-number-input__country {
+  border: none !important;
+  outline: none !important;
+}
+
+.react-phone-number-input__country-select {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.react-phone-number-input__country-select:focus {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;

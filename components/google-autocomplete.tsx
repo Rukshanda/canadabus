@@ -10,6 +10,7 @@ interface GoogleAutocompleteProps {
   placeholder?: string;
   className?: string;
   onError?: (error: string) => void;
+  error?: string;
 }
 
 export default function GoogleAutocomplete({
@@ -18,14 +19,18 @@ export default function GoogleAutocomplete({
   placeholder,
   className,
   onError,
+  error,
 }: GoogleAutocompleteProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const { isLoaded, error: loadError } = useGoogleMaps();
-  const [error, setError] = useState<string>("");
+  const [localError, setLocalError] = useState<string>("");
   const autocompleteRef = useRef<any>(null);
+  
+  // Use prop error (from validation) if provided, otherwise use local error
+  const displayError = error || localError;
 
   const handleError = (errorMsg: string) => {
-    setError(errorMsg);
+    setLocalError(errorMsg);
     onError?.(errorMsg);
   };
 
@@ -60,14 +65,18 @@ export default function GoogleAutocomplete({
           return;
         }
 
-        setError("");
+        setLocalError("");
         onChange(place.formatted_address);
       };
 
       autocomplete.addListener("place_changed", handlePlaceChange);
 
-      // Clear error on user input
-      const handleInput = () => setError("");
+      // Clear local error on user input (but keep validation error if present)
+      const handleInput = () => {
+        if (!error) {
+          setLocalError("");
+        }
+      };
       inputRef.current.addEventListener("input", handleInput);
 
       return () => {
@@ -79,7 +88,13 @@ export default function GoogleAutocomplete({
       handleError("Error initializing location search");
       console.error("[v0] Google Autocomplete initialization error:", err);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoaded, onChange]);
+
+  // Determine placeholder text based on loading state
+  const placeholderText = !isLoaded && !displayError && !loadError
+    ? "Loading location search..."
+    : (placeholder || "Enter location in Canada");
 
   return (
     <div className="w-full">
@@ -87,18 +102,16 @@ export default function GoogleAutocomplete({
         ref={inputRef}
         value={value}
         onChange={(e) => {
-          setError("");
+          if (!error) {
+            setLocalError("");
+          }
           onChange(e.target.value);
         }}
-        placeholder={placeholder || "Enter location in Canada"}
+        placeholder={placeholderText}
         className={className}
         disabled={!isLoaded}
+        error={displayError}
       />
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-      {loadError && <p className="text-red-500 text-xs mt-1">{loadError}</p>}
-      {!isLoaded && !error && !loadError && (
-        <p className="text-gray-500 text-xs mt-1">Loading location search...</p>
-      )}
     </div>
   );
 }
