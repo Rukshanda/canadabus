@@ -65,44 +65,46 @@ export const adminBookingTemplate = ({
                   <th style="border: 1px solid #dee2e6; padding: 12px; text-align: left; color: #1a1a1a; font-weight: 600; font-size: 14px;">Value</th>
                 </tr>
                 <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Reservation Number</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px; font-weight: 600;">${reservationNumber || bookingData.reservation_number || "-"}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
                   <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Pickup Location</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.pickupLocation || "-"}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.pickup_location || bookingData.pickupLocation || "-"}</td>
                 </tr>
-                <tr style="background-color: #f8f9fa;">
+                <tr>
                   <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Dropoff Location</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.dropoffLocation || "-"}</td>
-                </tr>
-                <tr>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Date</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.date || "-"}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.dropoff_location || bookingData.dropoffLocation || "-"}</td>
                 </tr>
                 <tr style="background-color: #f8f9fa;">
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Time</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.time || "-"}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Trip Date</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.trip_date || bookingData.date || "-"}</td>
                 </tr>
                 <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Trip Time</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.trip_time || bookingData.time || "-"}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
                   <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Vehicle</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
-                </tr>
-                <tr style="background-color: #f8f9fa;">
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Passengers</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.passengers || 0}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.selected_vehicle_name || bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
                 </tr>
                 <tr>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Luggage</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.luggage || 0}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Duration</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.duration || 1} ${Number(bookingData.duration) === 1 ? 'hour' : 'hours'}</td>
                 </tr>
                 <tr style="background-color: #f8f9fa;">
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Flight Number</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.flightNumber || "-"}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Phone Number</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.phone_number || bookingData.phoneNumber || "-"}</td>
                 </tr>
+                ${(bookingData.notes && bookingData.notes !== "") ? `
                 <tr>
                   <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Notes</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.notes || "-"}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.notes}</td>
                 </tr>
+                ` : ''}
                 <tr style="background-color: #fff3e0; border-top: 2px solid #ff6b35;">
                   <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 16px; font-weight: 700;">Total Price</td>
-                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #ff6b35; font-size: 16px; font-weight: 700;">$${bookingData.total_price || 0}</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #ff6b35; font-size: 16px; font-weight: 700;">$${bookingData.selected_vehicle_price || bookingData.total_price || bookingData.price || 0}</td>
                 </tr>
               </table>
             </td>
