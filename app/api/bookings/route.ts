@@ -18,9 +18,18 @@ export async function POST(req: NextRequest) {
       const sanitizedBookingData = {
         ...bookingData,
         duration: Number(bookingData.duration || 1),
-        selected_vehicle_price: bookingData.selectedBus?.price ?? 0,
+        selected_vehicle_id: bookingData.selectedBus?.id ?? null,
         selected_vehicle_name: bookingData.selectedBus?.name ?? "",
         selected_vehicle_image: bookingData.selectedBus?.image ?? "",
+        selected_vehicle_passengers: bookingData.selectedBus?.passengers ?? null,
+        selected_vehicle_rating: bookingData.selectedBus?.rating ?? null,
+        selected_vehicle_reviews: bookingData.selectedBus?.reviews ?? null,
+        selected_vehicle_features: bookingData.selectedBus?.features ? JSON.stringify(bookingData.selectedBus.features) : null,
+        selected_vehicle_hourly_rate: bookingData.selectedBus?.hourlyRate ?? null,
+        selected_vehicle_price: bookingData.selectedBus?.price ?? 0,
+        selected_vehicle_base_price: bookingData.selectedBus?.basePrice ?? null,
+        selected_vehicle_gratuity: bookingData.selectedBus?.gratuity ?? null,
+        selected_vehicle_gst: bookingData.selectedBus?.gst ?? null,
       };
 
       const [createdBooking] = await db.insert(bookings).values({

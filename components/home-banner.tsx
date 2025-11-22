@@ -139,115 +139,15 @@ const HomeBanner: React.FC = () => {
             </p>
           </div>
 
-          {/* === Booking Bar (Desktop) === */}
-          <form onSubmit={handleSubmit(onSubmit)} className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4">
-            {/* Pickup */}
-            <div className="flex flex-col w-[355px]">
-              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.pickupLocation ? "border-red-500" : "border-border-accent"}`}>
-                <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.pickupLocation ? "text-red-500" : "text-text-accent"}`} />
-                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
-                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                    Pickup Location
-                  </label>
-                  <Controller
-                    name="pickupLocation"
-                    control={control}
-                    render={({ field }) => (
-                      <GoogleAutocomplete
-                        value={field.value}
-                        onChange={(value) => {
-                          field.onChange(value);
-                          setPickupLocation(value);
-                        }}
-                        placeholder="Enter Location"
-                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
-                      />
-                    )}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Drop-off */}
-            <div className="flex flex-col w-[355px]">
-              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.dropoffLocation ? "border-red-500" : "border-border-accent"}`}>
-                <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.dropoffLocation ? "text-red-500" : "text-text-accent"}`} />
-                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
-                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                    Drop-off Location
-                  </label>
-                  <Controller
-                    name="dropoffLocation"
-                    control={control}
-                    render={({ field }) => (
-                      <GoogleAutocomplete
-                        value={field.value}
-                        onChange={(value) => {
-                          field.onChange(value);
-                          setDropoffLocation(value);
-                        }}
-                        placeholder="Enter Location"
-                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
-                      />
-                    )}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Duration - Desktop */}
-            <div className="flex flex-col w-[355px]">
-              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.duration ? "border-red-500" : "border-border-accent"}`}>
-                <Clock className={`w-8 h-8 flex-shrink-0 ${errors.duration ? "text-red-500" : "text-text-accent"}`} />
-                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
-                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                    Duration
-                  </label>
-                  <Controller
-                    name="duration"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        value={field.value?.toString()}
-                        onValueChange={(val) => {
-                          field.onChange(Number(val));
-                          setDuration(Number(val));
-                        }}
-                      >
-                        <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between h-auto">
-                          <SelectValue placeholder="Select hours" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {hourOptions.map((hour) => (
-                            <SelectItem key={hour} value={`${hour}`}>
-                              {hour} hour{hour > 1 ? "s" : ""}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Book Now Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className={`bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-light px-3 py-2 w-[355px] h-[79px] flex items-center justify-center gap-2 transition mt-0 ${loading ? "opacity-70 cursor-not-allowed" : "hover:opacity-90"
-                }`}
+          {/* === Booking Bar (Responsive) === */}
+          <div className="w-full mt-8 md:mt-8">
+            <form 
+              onSubmit={handleSubmit(onSubmit)} 
+              className="bg-white backdrop-blur-sm rounded-light py-4 md:py-4 px-4 md:px-8 flex flex-col md:flex-row items-stretch md:items-center gap-4"
             >
-              {loading ? "Loading..." : "BOOK NOW"}
-            </button>
-          </form>
-
-          {/* === Booking Bar (Mobile) === */}
-          <section className="md:hidden w-full bg-white py-6">
-            <form onSubmit={handleSubmit(onSubmit)} className="container mx-auto px-6 flex flex-col gap-4">
               {/* Pickup */}
-              <div className="flex flex-col w-full">
-                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.pickupLocation ? "border-red-500" : "border-border-accent"}`}>
+              <div className="flex flex-col w-full md:w-[355px]">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] md:h-[79px] ${errors.pickupLocation ? "border-red-500" : "border-border-accent"}`}>
                   <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.pickupLocation ? "text-red-500" : "text-text-accent"}`} />
                   <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
                     <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -274,8 +174,8 @@ const HomeBanner: React.FC = () => {
               </div>
 
               {/* Drop-off */}
-              <div className="flex flex-col w-full">
-                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.dropoffLocation ? "border-red-500" : "border-border-accent"}`}>
+              <div className="flex flex-col w-full md:w-[355px]">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] md:h-[79px] ${errors.dropoffLocation ? "border-red-500" : "border-border-accent"}`}>
                   <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.dropoffLocation ? "text-red-500" : "text-text-accent"}`} />
                   <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
                     <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -302,8 +202,8 @@ const HomeBanner: React.FC = () => {
               </div>
 
               {/* Duration */}
-              <div className="flex flex-col w-full">
-                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.duration ? "border-red-500" : "border-border-accent"}`}>
+              <div className="flex flex-col w-full md:w-[355px]">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] md:h-[79px] ${errors.duration ? "border-red-500" : "border-border-accent"}`}>
                   <Clock className={`w-8 h-8 flex-shrink-0 ${errors.duration ? "text-red-500" : "text-text-accent"}`} />
                   <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
                     <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
@@ -337,17 +237,22 @@ const HomeBanner: React.FC = () => {
                 </div>
               </div>
 
-              {/* Search Button */}
+              {/* Book Now Button */}
               <button
                 type="submit"
                 disabled={loading}
-                className={`bg-primary-accent text-secondary-accent font-bold text-xl md:text-2xl rounded-light font-barlow-condensed px-3 py-2 h-[70px] flex items-center justify-center gap-2 transition ${loading ? "opacity-70 cursor-not-allowed" : "hover:opacity-90"
-                  }`}
+                className={`w-full md:w-[355px] h-[70px] md:h-[79px] font-bold text-xl md:text-2xl rounded-light font-barlow-condensed px-3 py-2 flex items-center justify-center gap-2 transition mt-0 ${
+                  loading 
+                    ? "opacity-70 cursor-not-allowed" 
+                    : "hover:opacity-90"
+                } ${
+                  "bg-primary-accent text-secondary-accent md:bg-secondary-accent md:text-white"
+                }`}
               >
-                {loading ? "Loading..." : "SEARCH"}
+                {loading ? "Loading..." : "BOOK NOW"}
               </button>
             </form>
-          </section>
+          </div>
         </div>
       </section>
     </>

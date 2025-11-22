@@ -70,7 +70,7 @@ export default function OrderPage({ reservationNumber }: OrderPageProps) {
         setLoading(false)
       }
     }
-
+console.log(fetchOrder,"fetchOrder")
     fetchOrder()
   }, [reservationNumber])
 
@@ -127,8 +127,22 @@ export default function OrderPage({ reservationNumber }: OrderPageProps) {
         <div className="flex-1 space-y-6">
           {/* Vehicle & Price */}
           <div className="grid grid-cols-2 gap-4">
-            <StatCard label="Vehicle" value={order.selected_vehicle_name} icon={<Car />} />
-            <StatCard label="Price" value={`€${order.selected_vehicle_price}`} icon={<CreditCard />} />
+            <StatCard 
+              label="Vehicle" 
+              value={
+                <div className="flex items-center gap-2">
+                  <span>{order.selected_vehicle_name || 'N/A'}</span>
+                  {order.selected_vehicle_passengers && (
+                    <span className="text-sm text-gray-600 flex items-center gap-1">
+                      <Users className="w-4 h-4" />
+                      {order.selected_vehicle_passengers}
+                    </span>
+                  )}
+                </div>
+              } 
+              icon={<Car />} 
+            />
+            <StatCard label="Price" value={`C$${order.selected_vehicle_price}`} icon={<CreditCard />} />
           </div>
 
           {/* Journey Details */}
@@ -165,13 +179,6 @@ export default function OrderPage({ reservationNumber }: OrderPageProps) {
             <PaymentItem label="Trip Date" value={formatDate(order.trip_date)} />
             <PaymentItem label="Trip Time" value={formatTime(order.trip_time)} />
           </Section>
-
-          {/* Passenger Details */}
-          <Section title="Passenger Details" icon={<Users />}>
-            <PaymentItem label="Total Passengers" value={order.passengers || '1'} />
-            <PaymentItem label="Total Luggage" value={order.luggage || '0'} />
-          </Section>
-
           {/* Special Requirements */}
           {(order.infant_seats > 0 || order.child_seats > 0 || order.booster_seats > 0) && (
             <Section title="Special Requirements" icon={<Baby />}>
@@ -190,9 +197,9 @@ export default function OrderPage({ reservationNumber }: OrderPageProps) {
 const StatCard = ({ label, value, icon }: any) => (
   <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-200 flex items-center gap-4">
     {icon && <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-white flex items-center justify-center">{icon}</div>}
-    <div>
+    <div className="flex-1">
       <p className="text-sm text-gray-600">{label}</p>
-      <p className="text-lg font-bold text-gray-900">{value}</p>
+      <div className="text-lg font-bold text-gray-900">{value}</div>
     </div>
   </div>
 )

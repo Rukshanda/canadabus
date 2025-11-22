@@ -7,7 +7,7 @@ const benefits = [
   { img: "/assets/home/private-transfer.png", title: "Private Transfer" },
   { img: "/assets/home/flight-tracking.png", title: "Flight Tracking" },
   { img: "/assets/home/licensed-chauffeurs.png", title: "Licensed Chauffeurs" },
-  { img: "/assets/home/instant-confirmation.png", title: "Instant Confirmation" },
+  { img: "/assets/home/Instant-confirmation.png", title: "Instant Confirmation" },
 ];
 
 export default function BenefitsSection() {
