@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,19 +24,19 @@ const Header: React.FC = () => {
     // Always black for booking pages
     if (pathname.startsWith("/booking")) return "bg-black text-white";
 
-    // Homepage (mobile transparent → black when scrolled)
+    // Homepage (transparent → black when scrolled)
     if (pathname === "/") {
       if (isScrolled) {
         return "bg-black text-white shadow-custom";
       } else {
-        return "md:bg-white md:text-secondary-accent bg-transparent text-white";
+        return "bg-transparent text-white";
       }
     }
 
-    // Other pages
+    // Other pages (transparent → black when scrolled)
     return isScrolled
       ? "bg-black text-white shadow-custom"
-      : "bg-white text-secondary-accent";
+      : "bg-transparent text-white";
   };
 
   return (
@@ -61,7 +61,7 @@ const Header: React.FC = () => {
             </div>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center space-x-8 text-sm font-light font-plus-jakarta-sans w-[60%] justify-center">
+            <nav className="hidden md:flex items-center space-x-8 text-base font-light font-plus-jakarta-sans w-[60%] justify-center">
               <Link
                 href="/"
                 className={`transition ${
@@ -98,10 +98,6 @@ const Header: React.FC = () => {
 
             {/* Right side icons */}
             <div className="flex items-center space-x-4 w-[20%] justify-end">
-              <Search
-                size={18}
-                className="hidden md:inline-block cursor-pointer hover:text-primary-accent transition"
-              />
               <button onClick={() => setIsOpen(true)} className="md:hidden focus:outline-none">
                 <Menu size={22} />
               </button>
@@ -132,9 +128,9 @@ const Header: React.FC = () => {
           </button>
         </div>
 
-        {/* Navigation Links + Search */}
-        <div className="flex flex-col justify-start p-6 text-sm font-light grow overflow-y-auto">
-          <nav className="flex flex-col space-y-6 mb-8">
+        {/* Navigation Links */}
+        <div className="flex flex-col justify-start p-6 text-base font-light grow overflow-y-auto">
+          <nav className="flex flex-col space-y-6">
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
@@ -172,19 +168,6 @@ const Header: React.FC = () => {
               Contact
             </Link>
           </nav>
-
-          {/* Search Bar Below Nav Items */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search"
-              className="w-full bg-white text-black py-2 pl-3 pr-10 text-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary-accent"
-            />
-            <Search
-              size={18}
-              className="absolute right-3 top-2.5 text-gray-500 cursor-pointer"
-            />
-          </div>
         </div>
       </div>
 
