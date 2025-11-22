@@ -12,7 +12,7 @@ import {
   isBefore,
   startOfDay,
 } from "date-fns";
-import { ChevronRight, Calendar, Clock } from "lucide-react";
+import { ChevronRight, ChevronUp, ChevronDown, Calendar, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface DateTimePickerProps {
@@ -41,10 +41,12 @@ export default function DateTimePicker({
   const [timeOpen, setTimeOpen] = useState(false);
   const [hour, setHour] = useState<number | null>(null);
   const [minute, setMinute] = useState<number | null>(null);
-  const [showMinutes, setShowMinutes] = useState(false);
+  const [amPm, setAmPm] = useState<"AM" | "PM" | null>(null);
 
   const datePickerRef = useRef<HTMLDivElement>(null);
   const timePickerRef = useRef<HTMLDivElement>(null);
+  const hoursContainerRef = useRef<HTMLDivElement>(null);
+  const minutesContainerRef = useRef<HTMLDivElement>(null);
 
   const daysOfWeek = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -56,7 +58,6 @@ export default function DateTimePicker({
       }
       if (timePickerRef.current && !timePickerRef.current.contains(event.target as Node)) {
         setTimeOpen(false);
-        setShowMinutes(false);
       }
     };
 
@@ -69,12 +70,32 @@ export default function DateTimePicker({
     };
   }, [dateOpen, timeOpen]);
 
-  // Initialize hour and minute from selectedTime
+  // Initialize hour, minute, and AM/PM from selectedTime (24-hour format)
   useEffect(() => {
     if (selectedTime) {
-      const [hours, minutes] = selectedTime.split(":");
-      setHour(parseInt(hours));
-      setMinute(parseInt(minutes));
+      const [hours24, minutes] = selectedTime.split(":");
+      const hours24Int = parseInt(hours24);
+      const minutesInt = parseInt(minutes);
+      
+      // Convert 24-hour to 12-hour format
+      if (hours24Int === 0) {
+        setHour(12);
+        setAmPm("AM");
+      } else if (hours24Int === 12) {
+        setHour(12);
+        setAmPm("PM");
+      } else if (hours24Int > 12) {
+        setHour(hours24Int - 12);
+        setAmPm("PM");
+      } else {
+        setHour(hours24Int);
+        setAmPm("AM");
+      }
+      setMinute(minutesInt);
+    } else {
+      setHour(null);
+      setMinute(null);
+      setAmPm(null);
     }
   }, [selectedTime]);
 
@@ -100,27 +121,77 @@ export default function DateTimePicker({
 
   const handleHourSelect = (selectedHour: number) => {
     setHour(selectedHour);
-    setShowMinutes(true);
+  };
+
+  const handleAmPmSelect = (selectedAmPm: "AM" | "PM") => {
+    setAmPm(selectedAmPm);
   };
 
   const handleMinuteSelect = (selectedMinute: number) => {
     setMinute(selectedMinute);
-    if (hour !== null) {
-      const timeStr = `${hour.toString().padStart(2, "0")}:${selectedMinute.toString().padStart(2, "0")}`;
+  };
+
+  const handleSave = () => {
+    if (hour !== null && minute !== null && amPm !== null) {
+      // Convert 12-hour to 24-hour format for storage
+      let hours24 = hour;
+      if (amPm === "PM" && hour !== 12) {
+        hours24 = hour + 12;
+      } else if (amPm === "AM" && hour === 12) {
+        hours24 = 0;
+      }
+      const timeStr = `${hours24.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
       onTimeChange(timeStr);
       setTimeOpen(false);
-      setShowMinutes(false);
+    }
+  };
+
+  const scrollHours = (direction: "up" | "down") => {
+    if (hoursContainerRef.current) {
+      const scrollAmount = 40; // Adjust this value as needed
+      hoursContainerRef.current.scrollBy({
+        top: direction === "up" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const scrollMinutes = (direction: "up" | "down") => {
+    if (minutesContainerRef.current) {
+      const scrollAmount = 40; // Adjust this value as needed
+      minutesContainerRef.current.scrollBy({
+        top: direction === "up" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
     }
   };
 
   const formatTimeDisplay = (time: string) => {
     if (!time) return "";
-    const [hours, minutes] = time.split(":");
-    return `${hours}:${minutes}`;
+    const [hours24, minutes] = time.split(":");
+    const hours24Int = parseInt(hours24);
+    let hours12: number;
+    let period: string;
+    
+    if (hours24Int === 0) {
+      hours12 = 12;
+      period = "AM";
+    } else if (hours24Int === 12) {
+      hours12 = 12;
+      period = "PM";
+    } else if (hours24Int > 12) {
+      hours12 = hours24Int - 12;
+      period = "PM";
+    } else {
+      hours12 = hours24Int;
+      period = "AM";
+    }
+    
+    return `${hours12}:${minutes.padStart(2, "0")} ${period}`;
   };
 
-  // Generate hours array (00-23)
-  const hours = Array.from({ length: 24 }, (_, i) => i);
+  // Generate hours array (1-12) for 12-hour format
+  const hours = Array.from({ length: 12 }, (_, i) => i + 1);
   
   // Generate minutes array (00-59)
   const minutes = Array.from({ length: 60 }, (_, i) => i);
@@ -242,7 +313,6 @@ export default function DateTimePicker({
               if (isDisabled) return;
               setTimeOpen((prev) => !prev);
               setDateOpen(false);
-              setShowMinutes(false);
             }}
           >
             <Clock
@@ -265,77 +335,146 @@ export default function DateTimePicker({
           {timeOpen && (
             <div
               className={cn(
-                "absolute top-full mt-2 z-50 bg-white text-gray-900 rounded-xl shadow-2xl border border-gray-200 p-4 sm:p-5",
-                "w-full max-w-[400px]",
-                "left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0"
+                "absolute top-full mt-2 z-50 bg-white text-gray-900 rounded-xl shadow-2xl border border-gray-200 p-3",
+                "w-[220px] sm:w-[240px]",
+                "left-1/2 -translate-x-1/2"
               )}
             >
-              {!showMinutes ? (
-                <>
-                  {/* Hour Selection Grid */}
-                  <div className="mb-3 sm:mb-4">
-                    <h3 className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 sm:mb-3 text-center">
-                      Select Hour
-                    </h3>
-                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+              {/* Three Column Layout: Hours | Minutes | AM/PM */}
+              <div className="grid grid-cols-3 gap-1.5">
+                {/* Column 1: Hours */}
+                <div className="flex flex-col">
+                  <h3 className="text-xs font-semibold text-gray-700 mb-2 text-center">
+                    Hour
+                  </h3>
+                  <div className="flex flex-col items-center gap-1">
+                    {/* Up Arrow */}
+                    <button
+                      type="button"
+                      onClick={() => scrollHours("up")}
+                      className="p-1 hover:bg-gray-100 rounded transition-colors"
+                    >
+                      <ChevronUp className="w-4 h-4 text-gray-600" />
+                    </button>
+                    {/* Hours List */}
+                    <div 
+                      ref={hoursContainerRef}
+                      className="flex flex-col gap-0.5 max-h-48 overflow-y-auto hide-scrollbar w-full"
+                      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                    >
                       {hours.map((hourValue) => (
                         <button
                           key={hourValue}
                           type="button"
                           onClick={() => handleHourSelect(hourValue)}
                           className={cn(
-                            "py-2 sm:py-2.5 lg:py-3 px-1.5 sm:px-2 text-xs sm:text-sm font-medium rounded-md sm:rounded-lg transition-all border-2",
+                            "py-2 px-2 text-sm font-medium rounded-lg transition-all w-full text-center",
                             hour === hourValue
-                              ? "bg-secondary-accent text-white border-secondary-accent"
-                              : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-secondary-accent/50"
+                              ? "bg-secondary-accent text-white"
+                              : "bg-white text-gray-700 hover:bg-gray-50"
                           )}
                         >
-                          {hourValue.toString().padStart(2, "0")}
+                          {hourValue.toString()}
                         </button>
                       ))}
                     </div>
+                    {/* Down Arrow */}
+                    <button
+                      type="button"
+                      onClick={() => scrollHours("down")}
+                      className="p-1 hover:bg-gray-100 rounded transition-colors"
+                    >
+                      <ChevronDown className="w-4 h-4 text-gray-600" />
+                    </button>
                   </div>
-                </>
-              ) : (
-                <>
-                  {/* Minute Selection Grid */}
-                  <div className="mb-3 sm:mb-4">
-                    <div className="flex items-center justify-between mb-2 sm:mb-3">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowMinutes(false);
-                          setMinute(null);
-                        }}
-                        className="text-xs sm:text-sm text-secondary-accent hover:text-secondary-accent/80 font-medium"
-                      >
-                        ← Back
-                      </button>
-                      <h3 className="text-xs sm:text-sm font-semibold text-gray-700">
-                        Select Minute
-                      </h3>
-                      <div className="w-10 sm:w-12" />
-                    </div>
-                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2 max-h-48 sm:max-h-64 overflow-y-auto">
+                </div>
+
+                {/* Column 2: Minutes */}
+                <div className="flex flex-col">
+                  <h3 className="text-xs font-semibold text-gray-700 mb-2 text-center">
+                    Minute
+                  </h3>
+                  <div className="flex flex-col items-center gap-1">
+                    {/* Up Arrow */}
+                    <button
+                      type="button"
+                      onClick={() => scrollMinutes("up")}
+                      className="p-1 hover:bg-gray-100 rounded transition-colors"
+                    >
+                      <ChevronUp className="w-4 h-4 text-gray-600" />
+                    </button>
+                    {/* Minutes List */}
+                    <div 
+                      ref={minutesContainerRef}
+                      className="flex flex-col gap-0.5 max-h-48 overflow-y-auto hide-scrollbar w-full"
+                      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                    >
                       {minutes.map((minuteValue) => (
                         <button
                           key={minuteValue}
                           type="button"
                           onClick={() => handleMinuteSelect(minuteValue)}
                           className={cn(
-                            "py-2 sm:py-2.5 lg:py-3 px-1.5 sm:px-2 text-xs sm:text-sm font-medium rounded-md sm:rounded-lg transition-all border-2",
+                            "py-2 px-2 text-sm font-medium rounded-lg transition-all w-full text-center",
                             minute === minuteValue
-                              ? "bg-secondary-accent text-white border-secondary-accent"
-                              : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-secondary-accent/50"
+                              ? "bg-secondary-accent text-white"
+                              : "bg-white text-gray-700 hover:bg-gray-50"
                           )}
                         >
                           {minuteValue.toString().padStart(2, "0")}
                         </button>
                       ))}
                     </div>
+                    {/* Down Arrow */}
+                    <button
+                      type="button"
+                      onClick={() => scrollMinutes("down")}
+                      className="p-1 hover:bg-gray-100 rounded transition-colors"
+                    >
+                      <ChevronDown className="w-4 h-4 text-gray-600" />
+                    </button>
                   </div>
-                </>
-              )}
+                </div>
+
+                {/* Column 3: AM/PM */}
+                <div className="flex flex-col">
+                  <h3 className="text-xs font-semibold text-gray-700 mb-2 text-center">
+                    Period
+                  </h3>
+                  <div className="flex flex-col gap-1.5 mt-[28px]">
+                    {(["AM", "PM"] as const).map((period) => (
+                      <button
+                        key={period}
+                        type="button"
+                        onClick={() => handleAmPmSelect(period)}
+                        className={cn(
+                          "py-3 px-2 text-sm font-semibold rounded-lg transition-all w-full",
+                          amPm === period
+                            ? "bg-secondary-accent text-white"
+                            : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
+                        )}
+                      >
+                        {period}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Save Button */}
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={hour === null || minute === null || amPm === null}
+                className={cn(
+                  "w-full py-2.5 px-4 text-sm font-semibold rounded-lg transition-all mt-3",
+                  hour !== null && minute !== null && amPm !== null
+                    ? "bg-black text-white hover:bg-gray-800 cursor-pointer"
+                    : "bg-gray-300 text-gray-500 cursor-not-allowed opacity-50"
+                )}
+              >
+                Save
+              </button>
             </div>
           )}
         </div>

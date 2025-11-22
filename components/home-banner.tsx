@@ -47,7 +47,7 @@ const HomeBanner: React.FC = () => {
       date: date || formatTodayDate(),
       duration: duration || 1,
     },
-    mode: "onChange",
+    mode: "onSubmit",
   });
 
   // Sync form with store
@@ -67,16 +67,14 @@ const HomeBanner: React.FC = () => {
   useEffect(() => {
     if (watchedPickup !== pickupLocation) {
       setPickupLocation(watchedPickup);
-      trigger("pickupLocation");
     }
-  }, [watchedPickup, pickupLocation, setPickupLocation, trigger]);
+  }, [watchedPickup, pickupLocation, setPickupLocation]);
 
   useEffect(() => {
     if (watchedDropoff !== dropoffLocation) {
       setDropoffLocation(watchedDropoff);
-      trigger("dropoffLocation");
     }
-  }, [watchedDropoff, dropoffLocation, setDropoffLocation, trigger]);
+  }, [watchedDropoff, dropoffLocation, setDropoffLocation]);
 
   useEffect(() => {
     if (watchedDuration !== duration) {

@@ -205,7 +205,7 @@ const SelectBusPage = () => {
 
   return (
     <>
-      <section className="py-8 sm:py-12 lg:py-16 bg-gray-50 font-barlow">
+      <section className="pt-20 sm:pt-24 pb-8 sm:pb-12 lg:pb-16 bg-gray-50 font-barlow">
         <div className="container mx-auto px-4 sm:px-6 lg:px-16">
           <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
             <button

@@ -61,7 +61,7 @@ const StepBreadcrumb = () => {
   return (
     <>
       {/* Back Button */}
-      <div className="w-full bg-white border-b border-gray-200 py-3 sm:py-4 mt-10">
+      <div className="w-full bg-white py-3 sm:py-4 pt-20 sm:pt-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-16">
           <button
             onClick={handleBack}
@@ -76,7 +76,7 @@ const StepBreadcrumb = () => {
 
       {/* Step Circles - Mobile Only */}
       {(pathname === "/" || pathname === "/select-bus" || pathname === "/passenger-details") && (
-        <div className="sm:hidden py-3 bg-white border-b border-gray-200">
+        <div className="sm:hidden py-3 bg-white">
           <div className="flex items-center justify-center gap-3 sm:gap-4 px-4">
             {bookingSteps.map((step, index) => {
               const isActive = step.path === pathname || (pathname === "/" && index === 0);
