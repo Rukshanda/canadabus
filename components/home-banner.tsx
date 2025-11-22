@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MapPin, Clock } from "lucide-react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Select,
   SelectContent,
@@ -13,6 +15,8 @@ import {
 import Script from "next/script";
 import GoogleAutocomplete from "./google-autocomplete";
 import { useBookingStep1 } from "@/store/booking-store";
+import { bookingStep1Schema, type BookingStep1FormData } from "@/lib/schemas/validation-schemas";
+import { formatTodayDate } from "@/lib/utils/date-utils";
 
 const HomeBanner: React.FC = () => {
   const router = useRouter();
@@ -24,17 +28,79 @@ const HomeBanner: React.FC = () => {
     setDropoffLocation,
     duration,
     setDuration,
+    date,
+    setDate,
   } = useBookingStep1();
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    watch,
+    trigger,
+  } = useForm<BookingStep1FormData>({
+    resolver: zodResolver(bookingStep1Schema),
+    defaultValues: {
+      pickupLocation: pickupLocation || "",
+      dropoffLocation: dropoffLocation || "",
+      date: date || formatTodayDate(),
+      duration: duration || 1,
+    },
+    mode: "onChange",
+  });
+
+  // Sync form with store
+  useEffect(() => {
+    setValue("pickupLocation", pickupLocation);
+    setValue("dropoffLocation", dropoffLocation);
+    setValue("duration", duration);
+    setValue("date", date);
+  }, [pickupLocation, dropoffLocation, duration, date, setValue]);
+
+  // Watch form values and sync to store
+  const watchedPickup = watch("pickupLocation");
+  const watchedDropoff = watch("dropoffLocation");
+  const watchedDuration = watch("duration");
+  const watchedDate = watch("date");
+
+  useEffect(() => {
+    if (watchedPickup !== pickupLocation) {
+      setPickupLocation(watchedPickup);
+      trigger("pickupLocation");
+    }
+  }, [watchedPickup, pickupLocation, setPickupLocation, trigger]);
+
+  useEffect(() => {
+    if (watchedDropoff !== dropoffLocation) {
+      setDropoffLocation(watchedDropoff);
+      trigger("dropoffLocation");
+    }
+  }, [watchedDropoff, dropoffLocation, setDropoffLocation, trigger]);
+
+  useEffect(() => {
+    if (watchedDuration !== duration) {
+      setDuration(watchedDuration);
+      trigger("duration");
+    }
+  }, [watchedDuration, duration, setDuration, trigger]);
+
+  useEffect(() => {
+    if (watchedDate !== date) {
+      setDate(watchedDate);
+      trigger("date");
+    }
+  }, [watchedDate, date, setDate, trigger]);
 
   // ----------------------
   // Handle Booking
   // ----------------------
-  const handleBookNow = () => {
-    if (!pickupLocation || !dropoffLocation || !duration) {
-      alert("Please fill in all fields");
-      return;
-    }
+  const onSubmit = async (data: BookingStep1FormData) => {
     setLoading(true);
+    setPickupLocation(data.pickupLocation);
+    setDropoffLocation(data.dropoffLocation);
+    setDuration(data.duration);
+    setDate(data.date);
     setTimeout(() => {
       setLoading(false);
       router.push("/select-bus");
@@ -76,163 +142,213 @@ const HomeBanner: React.FC = () => {
           </div>
 
           {/* === Booking Bar (Desktop) === */}
-          <div className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="hidden md:flex bg-white backdrop-blur-sm rounded-light mt-8 py-4 px-8 items-center gap-4">
             {/* Pickup */}
-            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
-              <div className="flex items-end gap-2 w-full">
-                <MapPin className="w-8 h-8 text-text-accent" />
-                <div className="flex items-end justify-between w-full">
-                  <div className="w-full">
-                    <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                      Pickup Location
-                    </label>
-                    <GoogleAutocomplete
-                      value={pickupLocation}
-                      onChange={setPickupLocation}
-                      placeholder="Enter Location"
-                      className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
-                    />
-                  </div>
+            <div className="flex flex-col w-[355px]">
+              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.pickupLocation ? "border-red-500" : "border-border-accent"}`}>
+                <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.pickupLocation ? "text-red-500" : "text-text-accent"}`} />
+                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Pickup Location
+                  </label>
+                  <Controller
+                    name="pickupLocation"
+                    control={control}
+                    render={({ field }) => (
+                      <GoogleAutocomplete
+                        value={field.value}
+                        onChange={(value) => {
+                          field.onChange(value);
+                          setPickupLocation(value);
+                        }}
+                        placeholder="Enter Location"
+                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
+                      />
+                    )}
+                  />
                 </div>
               </div>
             </div>
 
             {/* Drop-off */}
-            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
-              <div className="flex items-end gap-2 w-full">
-                <MapPin className="w-8 h-8 text-text-accent" />
-                <div className="flex items-end justify-between w-full">
-                  <div className="w-full">
-                    <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                      Drop-off Location
-                    </label>
-                    <GoogleAutocomplete
-                      value={dropoffLocation}
-                      onChange={setDropoffLocation}
-                      placeholder="Enter Location"
-                      className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
-                    />
-                  </div>
+            <div className="flex flex-col w-[355px]">
+              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.dropoffLocation ? "border-red-500" : "border-border-accent"}`}>
+                <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.dropoffLocation ? "text-red-500" : "text-text-accent"}`} />
+                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
+                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                    Drop-off Location
+                  </label>
+                  <Controller
+                    name="dropoffLocation"
+                    control={control}
+                    render={({ field }) => (
+                      <GoogleAutocomplete
+                        value={field.value}
+                        onChange={(value) => {
+                          field.onChange(value);
+                          setDropoffLocation(value);
+                        }}
+                        placeholder="Enter Location"
+                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0"
+                      />
+                    )}
+                  />
                 </div>
               </div>
             </div>
 
             {/* Duration - Desktop */}
-            <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-[355px] h-[79px] bg-white">
-              <div className="flex items-end gap-2 w-full">
-                <Clock className="w-8 h-8 text-text-accent" />
-                <div className="w-full">
+            <div className="flex flex-col w-[355px]">
+              <div className={`flex items-center border rounded-light px-3 bg-white h-[79px] ${errors.duration ? "border-red-500" : "border-border-accent"}`}>
+                <Clock className={`w-8 h-8 flex-shrink-0 ${errors.duration ? "text-red-500" : "text-text-accent"}`} />
+                <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
                   <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
                     Duration
                   </label>
-                  <Select
-                    value={duration?.toString()}
-                    onValueChange={(val) => setDuration(Number(val))}
-                  >
-                    <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between">
-                      <SelectValue placeholder="Select hours" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {hourOptions.map((hour) => (
-                        <SelectItem key={hour} value={`${hour}`}>
-                          {hour} hour{hour > 1 ? "s" : ""}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <Controller
+                    name="duration"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        value={field.value?.toString()}
+                        onValueChange={(val) => {
+                          field.onChange(Number(val));
+                          setDuration(Number(val));
+                        }}
+                      >
+                        <SelectTrigger className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none w-full justify-between h-auto">
+                          <SelectValue placeholder="Select hours" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {hourOptions.map((hour) => (
+                            <SelectItem key={hour} value={`${hour}`}>
+                              {hour} hour{hour > 1 ? "s" : ""}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
                 </div>
               </div>
             </div>
 
             {/* Book Now Button */}
             <button
-              onClick={handleBookNow}
+              type="submit"
               disabled={loading}
-              className={`bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-light px-3 py-2 w-[355px] h-[79px] flex items-center justify-center gap-2 transition ${loading ? "opacity-70 cursor-not-allowed" : "hover:opacity-90"
+              className={`bg-secondary-accent text-white font-bold text-xl md:text-2xl rounded-light px-3 py-2 w-[355px] h-[79px] flex items-center justify-center gap-2 transition mt-0 ${loading ? "opacity-70 cursor-not-allowed" : "hover:opacity-90"
                 }`}
             >
               {loading ? "Loading..." : "BOOK NOW"}
             </button>
-          </div>
+          </form>
 
           {/* === Booking Bar (Mobile) === */}
           <section className="md:hidden w-full bg-white py-6">
-            <div className="container mx-auto px-6 flex flex-col gap-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="container mx-auto px-6 flex flex-col gap-4">
               {/* Pickup */}
-              <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
-                <div className="flex items-end gap-2 w-full">
-                  <MapPin className="w-8 h-8 text-text-accent" />
-                  <div className="flex items-end justify-between w-full">
-                    <div className="w-full">
-                      <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                        Pickup Location
-                      </label>
-                      <GoogleAutocomplete
-                        value={pickupLocation}
-                        onChange={setPickupLocation}
-                        placeholder="Enter Location"
-                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
-                      />
-                    </div>
+              <div className="flex flex-col w-full">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.pickupLocation ? "border-red-500" : "border-border-accent"}`}>
+                  <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.pickupLocation ? "text-red-500" : "text-text-accent"}`} />
+                  <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
+                    <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                      Pickup Location
+                    </label>
+                    <Controller
+                      name="pickupLocation"
+                      control={control}
+                      render={({ field }) => (
+                        <GoogleAutocomplete
+                          value={field.value}
+                          onChange={(value) => {
+                            field.onChange(value);
+                            setPickupLocation(value);
+                          }}
+                          placeholder="Enter Location"
+                          className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
+                          error={errors.pickupLocation?.message}
+                        />
+                      )}
+                    />
                   </div>
                 </div>
               </div>
 
               {/* Drop-off */}
-              <div className="flex items-center justify-between border border-border-accent rounded-light px-3 py-2 w-full bg-white">
-                <div className="flex items-end gap-2 w-full">
-                  <MapPin className="w-8 h-8 text-text-accent" />
-                  <div className="flex items-end justify-between w-full">
-                    <div className="w-full">
-                      <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                        Drop-off Location
-                      </label>
-                      <GoogleAutocomplete
-                        value={dropoffLocation}
-                        onChange={setDropoffLocation}
-                        placeholder="Enter Location"
-                        className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
-                      />
-                    </div>
+              <div className="flex flex-col w-full">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.dropoffLocation ? "border-red-500" : "border-border-accent"}`}>
+                  <MapPin className={`w-8 h-8 flex-shrink-0 ${errors.dropoffLocation ? "text-red-500" : "text-text-accent"}`} />
+                  <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
+                    <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                      Drop-off Location
+                    </label>
+                    <Controller
+                      name="dropoffLocation"
+                      control={control}
+                      render={({ field }) => (
+                        <GoogleAutocomplete
+                          value={field.value}
+                          onChange={(value) => {
+                            field.onChange(value);
+                            setDropoffLocation(value);
+                          }}
+                          placeholder="Enter Location"
+                          className="text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none"
+                          error={errors.dropoffLocation?.message}
+                        />
+                      )}
+                    />
                   </div>
                 </div>
               </div>
 
               {/* Duration */}
-              <div className="flex items-end gap-2 w-full border border-border-accent rounded-light px-3 py-2 bg-white">
-                <Clock className="w-8 h-8 text-text-accent" />
-                <div className="flex-1">
-                  <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
-                    Duration
-                  </label>
-                  <Select
-                    value={duration?.toString() || ""}
-                    onValueChange={(val) => setDuration(Number(val))}
-                  >
-                    <SelectTrigger className="w-full text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none justify-between">
-                      <SelectValue placeholder="Select hours" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {hourOptions.map((hour) => (
-                        <SelectItem key={hour} value={`${hour}`}>
-                          {hour} hour{hour > 1 ? "s" : ""}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+              <div className="flex flex-col w-full">
+                <div className={`flex items-center border rounded-light px-3 bg-white h-[70px] ${errors.duration ? "border-red-500" : "border-border-accent"}`}>
+                  <Clock className={`w-8 h-8 flex-shrink-0 ${errors.duration ? "text-red-500" : "text-text-accent"}`} />
+                  <div className="flex flex-col justify-center w-full ml-2 gap-0.5">
+                    <label className="text-sm md:text-base font-barlow-condensed text-text-accent block">
+                      Duration
+                    </label>
+                    <Controller
+                      name="duration"
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          value={field.value?.toString() || ""}
+                          onValueChange={(val) => {
+                            field.onChange(Number(val));
+                            setDuration(Number(val));
+                          }}
+                        >
+                          <SelectTrigger className="w-full text-base md:text-xl font-semibold text-secondary-accent tracking-tight border-0 bg-transparent focus:ring-0 focus-visible:ring-0 p-0 shadow-none justify-between h-auto">
+                            <SelectValue placeholder="Select hours" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {hourOptions.map((hour) => (
+                              <SelectItem key={hour} value={`${hour}`}>
+                                {hour} hour{hour > 1 ? "s" : ""}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Search Button */}
               <button
-                onClick={handleBookNow}
+                type="submit"
                 disabled={loading}
                 className={`bg-primary-accent text-secondary-accent font-bold text-xl md:text-2xl rounded-light font-barlow-condensed px-3 py-2 h-[70px] flex items-center justify-center gap-2 transition ${loading ? "opacity-70 cursor-not-allowed" : "hover:opacity-90"
                   }`}
               >
                 {loading ? "Loading..." : "SEARCH"}
               </button>
-            </div>
+            </form>
           </section>
         </div>
       </section>
