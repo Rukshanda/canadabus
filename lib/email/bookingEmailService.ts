@@ -17,7 +17,7 @@ export const BookingEmailService = {
   }) {
     // Admin notification
     await sendEmail({
-      to: process.env.EMAIL_USER || "no-reply@alpine-prestige-rides.ch",
+      to: process.env.EMAIL_USER || "no-reply@partybus.com",
       subject: `New Booking Completed: ${reservationNumber}`,
       html: adminBookingTemplate({ fullName, email, reservationNumber, bookingData }),
     });

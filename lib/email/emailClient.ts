@@ -21,7 +21,7 @@ export async function sendEmail({
     html: string;
   }) {
     await emailClient.sendMail({
-      from: `"canda bus" <${process.env.EMAIL_USER}>`,
+      from: `"Party Bus" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       html,

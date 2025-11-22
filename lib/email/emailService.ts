@@ -16,7 +16,7 @@ export const EmailService = {
   }) {
     // Send email to admin
     await sendEmail({
-      to: process.env.EMAIL_USER || "no-reply@alpine-prestige-rides.ch",
+      to: process.env.EMAIL_USER || "no-reply@partybus.com",
       subject: `New Contact Form Submission: ${subject}`,
       html: adminContactTemplate({ name, email, subject, message }),
     });
@@ -24,7 +24,7 @@ export const EmailService = {
     // Send confirmation email to user
     await sendEmail({
       to: email,
-      subject: "Thank You for Contacting Alpine",
+      subject: "Thank You for Contacting Party Bus",
       html: userContactTemplate(name),
     });
   },
