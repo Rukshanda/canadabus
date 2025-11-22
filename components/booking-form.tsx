@@ -182,9 +182,18 @@ export default function BookingForm() {
           phone_number: data.phone,
           notes: data.notes || "",
           selectedBus: {
+            id: selectedBus.id,
             image: selectedBus.image,
             name: selectedBus.title,
+            passengers: selectedBus.passengers,
+            rating: selectedBus.rating,
+            reviews: selectedBus.reviews,
+            features: selectedBus.features,
+            hourlyRate: selectedBus.hourlyRate,
             price: total,
+            basePrice: basePrice,
+            gratuity: gratuity,
+            gst: gst,
           },
         },
       });
@@ -208,7 +217,7 @@ export default function BookingForm() {
   };
 
   return (
-    <section className="flex justify-center items-start font-barlow-condensed py-8 sm:py-12 lg:py-20 px-4 sm:px-6 lg:px-10 xl:px-20">
+    <section className="flex justify-center items-start font-barlow-condensed py-8 px-4 sm:px-6 lg:px-10 xl:px-20">
       <div className="w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* LEFT COLUMN */}
         <div className="space-y-4 sm:space-y-6">
@@ -261,19 +270,19 @@ export default function BookingForm() {
             <CardContent className="text-xs sm:text-sm lg:text-base xl:text-lg space-y-1.5 sm:space-y-2">
               <div className="border-b border-dotted border-form-border-color pb-1.5 sm:pb-2 w-full flex justify-between">
                 <span className="font-semibold">Base Price</span>
-                <span className="font-semibold">${basePrice.toFixed(2)}</span>
+                <span className="font-semibold">C${basePrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="font-semibold">Gratuity (15%)</span>
-                <span className="font-semibold">${gratuity.toFixed(2)}</span>
+                <span className="font-semibold">C${gratuity.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="font-semibold">GST (5%)</span>
-                <span className="font-semibold">${gst.toFixed(2)}</span>
+                <span className="font-semibold">C${gst.toFixed(2)}</span>
               </div>
               <div className="flex justify-between pt-1.5 sm:pt-2 font-medium text-black">
                 <span>Total Price</span>
-                <span>${total.toFixed(2)}</span>
+                <span>C${total.toFixed(2)}</span>
               </div>
             </CardContent>
           </Card>
@@ -295,7 +304,7 @@ export default function BookingForm() {
                   <CardTitle className="text-base sm:text-lg lg:text-xl font-bold text-secondary-accent break-words">
                     {selectedBus.title.toUpperCase()} ({selectedBus.passengers})
                   </CardTitle>
-                  <p className="text-base sm:text-lg lg:text-xl font-bold text-secondary-accent whitespace-nowrap">${total.toFixed(2)}</p>
+                  <p className="text-base sm:text-lg lg:text-xl font-bold text-secondary-accent whitespace-nowrap">C${total.toFixed(2)}</p>
                 </div>
                 <p className="text-xs sm:text-sm lg:text-base text-text-accent mt-1">
                   Lincoln Continental, Cadillac XTS, Cadillac CTS
@@ -425,7 +434,7 @@ export default function BookingForm() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-secondary-accent text-white hover:bg-gray-800 px-6 sm:px-8 py-4 sm:py-5 lg:py-6 rounded-lg flex justify-center items-center gap-2 text-sm sm:text-base lg:text-lg font-semibold w-full"
+                className="bg-secondary-accent text-white hover:bg-gray-800 px-6 sm:px-8 py-4 sm:py-5 lg:py-6 rounded-lg flex justify-center items-center gap-2 text-sm sm:text-base lg:text-lg font-semibold w-full cursor-pointer"
               >
                 {loading ? (
                   <Loader className="animate-spin w-4 h-4 sm:w-5 sm:h-5" />

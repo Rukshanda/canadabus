@@ -74,8 +74,8 @@ const StepBreadcrumb = () => {
         </div>
       </div>
 
-      {/* Step Circles - Mobile Only */}
-      {(pathname === "/" || pathname === "/select-bus" || pathname === "/passenger-details") && (
+      {/* Step Circles - Mobile Only (exclude passenger-details) */}
+      {(pathname === "/" || pathname === "/select-bus") && (
         <div className="sm:hidden py-3 bg-white">
           <div className="flex items-center justify-center gap-3 sm:gap-4 px-4">
             {bookingSteps.map((step, index) => {

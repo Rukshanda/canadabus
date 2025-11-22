@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   Carousel,
@@ -12,19 +13,89 @@ import {
 import VehicalCard from "@/components/vehical-card";
 import HeadingSection from "./heading-section";
 
-const busItems = [
-  { src: "/assets/home/car-1.png", title: "PARTY BUS", subtitle: "(25 Passengers)" },
-  { src: "/assets/home/car-2.png", title: "PARTY BUS", subtitle: "(20 Passengers)" },
-  { src: "/assets/home/car-3.png", title: "PARTY BUS", subtitle: "(35-40 Passengers)" },
-  { src: "/assets/home/car-1.png", title: "PARTY BUS", subtitle: "(25 Passengers)" },
-  { src: "/assets/home/car-2.png", title: "PARTY BUS", subtitle: "(20 Passengers)" },
-  { src: "/assets/home/car-3.png", title: "PARTY BUS", subtitle: "(35-40 Passengers)" },
+interface BusData {
+  id: number;
+  image: string;
+  title: string;
+  passengers: number;
+  rating: number;
+  reviews: number;
+  features: string[];
+  hourlyRate: number;
+}
+
+const busItems: BusData[] = [
+  {
+    id: 1,
+    image: "/assets/home/car-1.png",
+    title: "Party Bus",
+    passengers: 25,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 360,
+  },
+  {
+    id: 2,
+    image: "/assets/home/car-2.png",
+    title: "Party Bus",
+    passengers: 20,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 360,
+  },
+  {
+    id: 3,
+    image: "/assets/home/car-3.png",
+    title: "Party Bus",
+    passengers: 35,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 600,
+  },
+  {
+    id: 4,
+    image: "/assets/home/car-1.png",
+    title: "Party Bus",
+    passengers: 25,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 360,
+  },
+  {
+    id: 5,
+    image: "/assets/home/car-2.png",
+    title: "Party Bus",
+    passengers: 20,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 360,
+  },
+  {
+    id: 6,
+    image: "/assets/home/car-3.png",
+    title: "Party Bus",
+    passengers: 35,
+    rating: 5,
+    reviews: 156,
+    features: ["Dance Floor", "Premium Bar", "LED Light", "AUX/Bluetooth"],
+    hourlyRate: 600,
+  },
 ];
 
 export default function HomeVehicalsSection() {
+  const router = useRouter();
   const [emblaApi, setEmblaApi] = useState<any>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const handleBookNow = () => {
+    router.push("/");
+  };
 
   // Called whenever carousel changes
   const onSelect = (api: any) => {
@@ -66,12 +137,12 @@ export default function HomeVehicalsSection() {
             </CarouselPrevious>
 
             <CarouselContent className="-ml-4">
-              {busItems.map((item, idx) => (
+              {busItems.map((bus) => (
                 <CarouselItem
-                  key={idx}
+                  key={bus.id}
                   className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <VehicalCard {...item} />
+                  <VehicalCard bus={bus} onBookNow={handleBookNow} />
                 </CarouselItem>
               ))}
             </CarouselContent>

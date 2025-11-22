@@ -124,7 +124,7 @@ const BusCard = ({ bus }: { bus: BusData }) => {
             <span>Price Breakdown</span>
           </div>
           <p className="text-secondary-accent font-barlow-condensed font-semibold text-sm sm:text-base">
-            ${pricing.total.toFixed(0)}
+            C${pricing.total.toFixed(0)}
           </p>
         </button>
 
@@ -136,21 +136,21 @@ const BusCard = ({ bus }: { bus: BusData }) => {
                 <span>Price Breakdown</span>
               </p>
               <p className="font-semibold text-secondary-accent">
-                ${pricing.total.toFixed(0)}
+                C${pricing.total.toFixed(0)}
               </p>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm text-text-accent">
               <p>Base Price</p>
-              <p>${pricing.basePrice.toFixed(2)}</p>
+              <p>C${pricing.basePrice.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-xs sm:text-sm text-text-accent">
               <p>Gratuity (15%)</p>
-              <p>${pricing.gratuity.toFixed(2)}</p>
+              <p>C${pricing.gratuity.toFixed(2)}</p>
             </div>
             <div className="flex justify-between text-xs sm:text-sm text-text-accent">
               <p>GST (5%)</p>
-              <p>${pricing.gst.toFixed(2)}</p>
+              <p>C${pricing.gst.toFixed(2)}</p>
             </div>
           </div>
         )}
@@ -160,7 +160,7 @@ const BusCard = ({ bus }: { bus: BusData }) => {
           disabled={loading}
           className="w-full bg-primary-accent text-secondary-accent font-barlow-condensed text-lg sm:text-xl lg:text-2xl px-4 py-3 sm:py-4 rounded-light font-semibold transition flex justify-center items-center gap-2 disabled:opacity-70"
         >
-          {loading ? <Loader className="w-5 h-5 sm:w-6 sm:h-6 animate-spin" /> : "SELECT BUS"}
+          {loading ? <Loader className="w-5 h-5 sm:w-6 sm:h-6 animate-spin" /> : "BOOK BUS"}
         </button>
       </div>
     </div>

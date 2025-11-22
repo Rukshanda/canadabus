@@ -1,6 +1,6 @@
 "use client";
 
-import { Plane } from "lucide-react";
+import { MapPin, Plane } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -86,35 +86,29 @@ const OrderPlacedSection: React.FC<OrderPlacedSectionProps> = ({ booking }) => {
           {/* Pickup */}
           <div className="mt-6">
             <div className="flex items-center gap-2">
-              <Plane width={20} height={20} />
-              <p className="font-semibold">Pickup</p>
+              <MapPin width={20} height={20} />
+              <p className="font-semibold">Pickup Location</p>
             </div>
             <p className="text-secondary-accent mt-2 font-semibold">
               {booking.pickup_location}
-            </p>
-            <p className="text-gray-500 text-sm">
-              {booking.trip_date} at {booking.trip_time}
             </p>
           </div>
 
           {/* Dropoff */}
           <div className="mt-8">
             <div className="flex items-center gap-2">
-              <Plane width={20} height={20} />
-              <p className="font-semibold">Dropoff</p>
+              <MapPin width={20} height={20} />
+              <h1 className="font-semibold">Dropoff Location</h1>
             </div>
             <p className="text-secondary-accent mt-2 font-semibold">
               {booking.dropoff_location}
-            </p>
-            <p className="text-gray-500 text-sm">
-              {booking.trip_date} at {booking.trip_time}
             </p>
           </div>
 
           {/* Total Price */}
           <div className="mt-8">
             <p className="text-gray-500 text-sm">Total Price</p>
-            <p className="text-lg font-semibold">${booking.selected_vehicle_price}</p>
+            <p className="text-lg font-semibold">C${booking.selected_vehicle_price}</p>
           </div>
 
           <button onClick={() => {

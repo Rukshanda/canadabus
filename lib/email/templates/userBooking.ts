@@ -94,12 +94,83 @@ export const userBookingTemplate = (
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
-                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Vehicle:</td>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Vehicle Name:</td>
                         <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selected_vehicle_name || bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
                       </tr>
                     </table>
                   </td>
                 </tr>
+                ${bookingData.selected_vehicle_passengers ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Passengers:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selected_vehicle_passengers}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_rating ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Rating:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selected_vehicle_rating} ⭐</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_reviews ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Reviews:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">${bookingData.selected_vehicle_reviews} reviews</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_features ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%; vertical-align: top;">Features:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; text-align: right;">
+                          ${(() => {
+                            try {
+                              const features = typeof bookingData.selected_vehicle_features === 'string' 
+                                ? JSON.parse(bookingData.selected_vehicle_features) 
+                                : bookingData.selected_vehicle_features;
+                              return Array.isArray(features) ? features.join(', ') : features;
+                            } catch {
+                              return bookingData.selected_vehicle_features || '-';
+                            }
+                          })()}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_hourly_rate ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Hourly Rate:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">C$${Number(bookingData.selected_vehicle_hourly_rate).toFixed(2)}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
@@ -122,12 +193,48 @@ export const userBookingTemplate = (
                   </td>
                 </tr>
                 ` : ''}
+                ${bookingData.selected_vehicle_base_price ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Base Price:</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">C$${Number(bookingData.selected_vehicle_base_price).toFixed(2)}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_gratuity ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">Gratuity (15%):</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">C$${Number(bookingData.selected_vehicle_gratuity).toFixed(2)}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
+                ${bookingData.selected_vehicle_gst ? `
+                <tr>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #e9ecef;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                      <tr>
+                        <td style="color: #666666; font-size: 14px; font-weight: 500; width: 40%;">GST (5%):</td>
+                        <td style="color: #1a1a1a; font-size: 14px; font-weight: 600; text-align: right;">C$${Number(bookingData.selected_vehicle_gst).toFixed(2)}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                ` : ''}
                 <tr>
                   <td style="padding: 16px 0; background-color: #fff3e0; border-radius: 4px; margin-top: 10px;">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                       <tr>
                         <td style="color: #1a1a1a; font-size: 18px; font-weight: 700; width: 40%;">Total Price:</td>
-                        <td style="color: #ff6b35; font-size: 24px; font-weight: 700; text-align: right;">$${bookingData.selected_vehicle_price || bookingData.total_price || bookingData.price || 0}</td>
+                        <td style="color: #ff6b35; font-size: 24px; font-weight: 700; text-align: right;">C$${bookingData.selected_vehicle_price || bookingData.total_price || bookingData.price || 0}</td>
                       </tr>
                     </table>
                   </td>

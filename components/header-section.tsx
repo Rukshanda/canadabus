@@ -19,6 +19,10 @@ const Header: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Pages with white backgrounds
+  const whiteBackgroundPages = ["/fleets", "/about-us", "/contact-us", "/select-bus", "/passenger-details", "/order-placed"];
+  const isWhiteBackgroundPage = whiteBackgroundPages.some(page => pathname.startsWith(page));
+
   // Dynamic header background logic
   const headerClass = () => {
     // Always black for booking pages
@@ -30,6 +34,15 @@ const Header: React.FC = () => {
         return "bg-black text-white shadow-custom";
       } else {
         return "bg-transparent text-white";
+      }
+    }
+
+    // White background pages (white/light background with dark text)
+    if (isWhiteBackgroundPage) {
+      if (isScrolled) {
+        return "bg-white text-gray-900 shadow-md";
+      } else {
+        return "bg-white text-gray-900";
       }
     }
 
@@ -65,7 +78,11 @@ const Header: React.FC = () => {
               <Link
                 href="/"
                 className={`transition ${
-                  pathname === "/" ? "text-primary-accent" : "hover:text-primary-accent"
+                  pathname === "/" 
+                    ? "text-primary-accent" 
+                    : isWhiteBackgroundPage 
+                    ? "text-gray-700 hover:text-primary-accent" 
+                    : "text-white hover:text-primary-accent"
                 }`}
               >
                 Home
@@ -73,7 +90,11 @@ const Header: React.FC = () => {
               <Link
                 href="/about-us"
                 className={`transition ${
-                  pathname === "/about-us" ? "text-primary-accent" : "hover:text-primary-accent"
+                  pathname === "/about-us" 
+                    ? "text-primary-accent" 
+                    : isWhiteBackgroundPage 
+                    ? "text-gray-700 hover:text-primary-accent" 
+                    : "text-white hover:text-primary-accent"
                 }`}
               >
                 About
@@ -81,7 +102,11 @@ const Header: React.FC = () => {
               <Link
                 href="/fleets"
                 className={`transition ${
-                  pathname === "/fleets" ? "text-primary-accent" : "hover:text-primary-accent"
+                  pathname === "/fleets" 
+                    ? "text-primary-accent" 
+                    : isWhiteBackgroundPage 
+                    ? "text-gray-700 hover:text-primary-accent" 
+                    : "text-white hover:text-primary-accent"
                 }`}
               >
                 Fleets
@@ -89,7 +114,11 @@ const Header: React.FC = () => {
               <Link
                 href="/contact-us"
                 className={`transition ${
-                  pathname === "/contact-us" ? "text-primary-accent" : "hover:text-primary-accent"
+                  pathname === "/contact-us" 
+                    ? "text-primary-accent" 
+                    : isWhiteBackgroundPage 
+                    ? "text-gray-700 hover:text-primary-accent" 
+                    : "text-white hover:text-primary-accent"
                 }`}
               >
                 Contact
@@ -98,7 +127,12 @@ const Header: React.FC = () => {
 
             {/* Right side icons */}
             <div className="flex items-center space-x-4 w-[20%] justify-end">
-              <button onClick={() => setIsOpen(true)} className="md:hidden focus:outline-none">
+              <button 
+                onClick={() => setIsOpen(true)} 
+                className={`md:hidden focus:outline-none ${
+                  isWhiteBackgroundPage ? "text-gray-900" : "text-white"
+                }`}
+              >
                 <Menu size={22} />
               </button>
             </div>
@@ -116,14 +150,14 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center p-6 border-b border-gray-700">
           <div className="w-[120px] sm:w-[140px] md:w-[158px]">
             <Image
-              src="/assets/logo.png"
+              src="/assets/logo-final-2.png"
               alt="Logo"
               width={158}
               height={20}
               className="w-full h-auto"
             />
           </div>
-          <button onClick={() => setIsOpen(false)}>
+          <button onClick={() => setIsOpen(false)} className="text-white">
             <X size={22} />
           </button>
         </div>
