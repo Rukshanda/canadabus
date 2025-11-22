@@ -8,59 +8,119 @@ export const adminBookingTemplate = ({
   email: string;
   reservationNumber: string;
   bookingData: Record<string, any>;
-}) => `
-<div style="font-family: Arial, sans-serif; color: #333;">
-  <h2>New Booking Received</h2>
-  <p><b>Reservation Number:</b> ${reservationNumber}</p>
-  <p><b>Customer Name:</b> ${fullName}</p>
-  <p><b>Email:</b> ${email}</p>
+}) => {
+  const logoUrl = process.env.EMAIL_LOGO_URL || "https://your-domain.com/assets/logo-final-2.png";
+  
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Booking - Party Bus</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f5f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f5f5;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+          
+          <!-- Header with Logo -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); padding: 30px 40px; text-align: center; border-radius: 8px 8px 0 0;">
+              <img src="${logoUrl}" alt="Party Bus Logo" style="max-width: 200px; height: auto; display: block; margin: 0 auto;" />
+            </td>
+          </tr>
+          
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 40px;">
+              <h1 style="margin: 0 0 10px 0; color: #1a1a1a; font-size: 28px; font-weight: 700; line-height: 1.2;">New Booking Received</h1>
+              <p style="margin: 0 0 30px 0; color: #666666; font-size: 16px; line-height: 1.5;">A new booking has been completed on Party Bus platform.</p>
+              
+              <!-- Customer Information Card -->
+              <div style="background-color: #f8f9fa; border-left: 4px solid #ff6b35; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                <h2 style="margin: 0 0 15px 0; color: #1a1a1a; font-size: 20px; font-weight: 600;">Customer Information</h2>
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                  <tr>
+                    <td style="padding: 8px 0; color: #333333; font-size: 15px;"><strong>Reservation Number:</strong></td>
+                    <td style="padding: 8px 0; color: #1a1a1a; font-size: 15px; font-weight: 600; text-align: right;">${reservationNumber}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px 0; color: #333333; font-size: 15px;"><strong>Customer Name:</strong></td>
+                    <td style="padding: 8px 0; color: #1a1a1a; font-size: 15px; text-align: right;">${fullName}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px 0; color: #333333; font-size: 15px;"><strong>Email:</strong></td>
+                    <td style="padding: 8px 0; color: #1a1a1a; font-size: 15px; text-align: right;"><a href="mailto:${email}" style="color: #ff6b35; text-decoration: none;">${email}</a></td>
+                  </tr>
+                </table>
+              </div>
 
-  <h3>Booking Details:</h3>
-  <table style="border-collapse: collapse; width: 100%;">
-    <tr>
-      <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Field</th>
-      <th style="border: 1px solid #ccc; padding: 8px; text-align: left;">Value</th>
-    </tr>
-    <tr>
-      <td>Pickup Location</td>
-      <td>${bookingData.pickupLocation || "-"}</td>
-    </tr>
-    <tr>
-      <td>Dropoff Location</td>
-      <td>${bookingData.dropoffLocation || "-"}</td>
-    </tr>
-    <tr>
-      <td>Date</td>
-      <td>${bookingData.date || "-"}</td>
-    </tr>
-    <tr>
-      <td>Time</td>
-      <td>${bookingData.time || "-"}</td>
-    </tr>
-    <tr>
-      <td>Vehicle</td>
-      <td>${bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
-    </tr>
-    <tr>
-      <td>Passengers</td>
-      <td>${bookingData.passengers || 0}</td>
-    </tr>
-    <tr>
-      <td>Luggage</td>
-      <td>${bookingData.luggage || 0}</td>
-    </tr>
-    <tr>
-      <td>Flight Number</td>
-      <td>${bookingData.flightNumber || "-"}</td>
-    </tr>
-    <tr>
-      <td>Notes</td>
-      <td>${bookingData.notes || "-"}</td>
-    </tr>
-    <tr>
-      <td>Total Price</td>
-      <td>${bookingData.total_price || 0}</td>
+              <!-- Booking Details -->
+              <h2 style="margin: 0 0 20px 0; color: #1a1a1a; font-size: 22px; font-weight: 600; border-bottom: 2px solid #e9ecef; padding-bottom: 10px;">Booking Details</h2>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+                <tr style="background-color: #f8f9fa;">
+                  <th style="border: 1px solid #dee2e6; padding: 12px; text-align: left; color: #1a1a1a; font-weight: 600; font-size: 14px;">Field</th>
+                  <th style="border: 1px solid #dee2e6; padding: 12px; text-align: left; color: #1a1a1a; font-weight: 600; font-size: 14px;">Value</th>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Pickup Location</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.pickupLocation || "-"}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Dropoff Location</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.dropoffLocation || "-"}</td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Date</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.date || "-"}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Time</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.time || "-"}</td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Vehicle</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.selectedVehicleName || bookingData.selectedVehicle || "-"}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Passengers</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.passengers || 0}</td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Luggage</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.luggage || 0}</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Flight Number</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.flightNumber || "-"}</td>
+                </tr>
+                <tr>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #333333; font-size: 14px; font-weight: 500;">Notes</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 14px;">${bookingData.notes || "-"}</td>
+                </tr>
+                <tr style="background-color: #fff3e0; border-top: 2px solid #ff6b35;">
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #1a1a1a; font-size: 16px; font-weight: 700;">Total Price</td>
+                  <td style="border: 1px solid #dee2e6; padding: 12px; color: #ff6b35; font-size: 16px; font-weight: 700;">$${bookingData.total_price || 0}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #1a1a1a; padding: 25px 40px; text-align: center; border-radius: 0 0 8px 8px;">
+              <p style="margin: 0; color: #ffffff; font-size: 14px; line-height: 1.5;">© ${new Date().getFullYear()} Party Bus. All rights reserved.</p>
+              <p style="margin: 10px 0 0 0; color: #999999; font-size: 12px;">This is an automated notification email.</p>
+            </td>
+          </tr>
+          
+        </table>
+      </td>
     </tr>
   </table>
-</div>
+</body>
+</html>
 `;
+};

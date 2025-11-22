@@ -8,7 +8,7 @@ import Script from "next/script";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Canada Bus App",
+  title: "Party Bus",
   description: "Enterprise-grade Next.js 16 setup",
 };
 
