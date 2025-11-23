@@ -28,10 +28,10 @@ const Header: React.FC = () => {
     // Always black for booking pages
     if (pathname.startsWith("/booking")) return "bg-black text-white";
 
-    // Homepage (transparent → black when scrolled)
+    // Homepage (transparent → white when scrolled)
     if (pathname === "/") {
       if (isScrolled) {
-        return "bg-black text-white shadow-custom";
+        return "bg-white text-gray-900 shadow-md";
       } else {
         return "bg-transparent text-white";
       }
@@ -80,7 +80,7 @@ const Header: React.FC = () => {
                 className={`transition ${
                   pathname === "/" 
                     ? "text-primary-accent" 
-                    : isWhiteBackgroundPage 
+                    : (isWhiteBackgroundPage || (pathname === "/" && isScrolled))
                     ? "text-gray-700 hover:text-primary-accent" 
                     : "text-white hover:text-primary-accent"
                 }`}
@@ -92,7 +92,7 @@ const Header: React.FC = () => {
                 className={`transition ${
                   pathname === "/about-us" 
                     ? "text-primary-accent" 
-                    : isWhiteBackgroundPage 
+                    : (isWhiteBackgroundPage || (pathname === "/" && isScrolled))
                     ? "text-gray-700 hover:text-primary-accent" 
                     : "text-white hover:text-primary-accent"
                 }`}
@@ -104,7 +104,7 @@ const Header: React.FC = () => {
                 className={`transition ${
                   pathname === "/fleets" 
                     ? "text-primary-accent" 
-                    : isWhiteBackgroundPage 
+                    : (isWhiteBackgroundPage || (pathname === "/" && isScrolled))
                     ? "text-gray-700 hover:text-primary-accent" 
                     : "text-white hover:text-primary-accent"
                 }`}
@@ -116,7 +116,7 @@ const Header: React.FC = () => {
                 className={`transition ${
                   pathname === "/contact-us" 
                     ? "text-primary-accent" 
-                    : isWhiteBackgroundPage 
+                    : (isWhiteBackgroundPage || (pathname === "/" && isScrolled))
                     ? "text-gray-700 hover:text-primary-accent" 
                     : "text-white hover:text-primary-accent"
                 }`}
@@ -130,7 +130,7 @@ const Header: React.FC = () => {
               <button 
                 onClick={() => setIsOpen(true)} 
                 className={`md:hidden focus:outline-none ${
-                  isWhiteBackgroundPage ? "text-gray-900" : "text-white"
+                  (isWhiteBackgroundPage || (pathname === "/" && isScrolled)) ? "text-gray-900" : "text-white"
                 }`}
               >
                 <Menu size={22} />
