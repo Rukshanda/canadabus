@@ -7,8 +7,6 @@ const ContactUsSection = () =>{
         <div>
             <Banner title="Contact Us" currentPage="Contact Us"/>
     <ContactFormSection/>
-    <Map/>
-
         </div>
     );
 }

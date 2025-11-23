@@ -13,7 +13,7 @@ export const sendContact = async (payload: {
   subject: string;
   message: string;
 }) => {
-  const res = await fetch("/api/contact-form", {
+  const res = await fetch("/api/contact", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -86,7 +86,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               </li>
               <li className="flex items-center gap-3">
                 <Send className="w-4 h-4 text-primary-accent" />
-                <span>support@email.address.com</span>
+                <span>info@partybusedmonton.com</span>
               </li>
             </ul>
           </div>
